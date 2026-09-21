@@ -103,7 +103,7 @@
     "test:coverage": "vitest run --coverage",
     "merge-coverage": "npx istanbul-merge --out coverage/merged/coverage-final.json coverage/unit/coverage-final.json coverage/integration/coverage-final.json",
     "coverage:merge-report": "nyc report --reporter=lcov --reporter=text --temp-dir=./coverage/merged --report-dir=./coverage/merged",
-    "cypress": "NODE_OPTIONS=--openssl-legacy-provider cypress open",
+    "cypress": "NODE_OPTIONS=--openssl-legacy-provider cypress open --e2e -b electron",
     "cypressrun": "NODE_OPTIONS=--openssl-legacy-provider cypress run",
     "release": "standard-version",
     "release-version": "standard-version --dry-run | node scripts/next-release-version.js",
