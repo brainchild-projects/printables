@@ -60,17 +60,18 @@ declare global {
   namespace Cypress {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     interface Chainable<Subject = any> extends VisitCommands, WithinElementCommands {
+      answerListItems(): Chainable<Subject>;
+      clearType(value: string | number): Chainable<Subject>;
+      findButton(value: string | RegExp): Chainable<Subject>;
+      findPaperPage(page: number): Chainable<Subject>;
+      hasCustomizeFormHeading(text: string | RegExp): Chainable<Subject>;
       mmToPixel(mmLength: number): Chainable<number>;
+      problemListItems(): Chainable<Subject>;
+      reactComponent(fn?: (prevSubject: Subject) => void): Chainable<Subject>;
+      setNumberRange(label: string | RegExp, min: number, max: number): Chainable<Subject>;
       shouldHaveMmLength(mmLength: number): Chainable<Subject>;
       shouldHaveFontSize(size: number): Chainable<Subject>;
       shouldHaveColumns(count: number): Chainable<Subject>;
-      reactComponent(fn?: (prevSubject: Subject) => void): Chainable<Subject>;
-      setNumberRange(label: string | RegExp, min: number, max: number): Chainable<Subject>;
-      findPaperPage(page: number): Chainable<Subject>;
-      clearType(value: string | number): Chainable<Subject>;
-      hasCustomizeFormHeading(text: string | RegExp): Chainable<Subject>;
-      problemListItems(): Chainable<Subject>;
-      answerListItems(): Chainable<Subject>;
       toggleOnSwitch(label: string | RegExp): Chainable<Subject>;
       toggleOffSwitch(label: string | RegExp): Chainable<Subject>;
     }
@@ -84,7 +85,7 @@ declare global {
   const methodName = `visit${capitalize(key)}` as const;
 
   Cypress.Commands.add(methodName, () => {
-    return cy.visit(paths[key]);
+    return cy.visit(paths[key], { timeout: 10000 });
   });
 });
 
@@ -188,6 +189,11 @@ Cypress.Commands.add(
 Cypress.Commands.add(
   'toggleOnSwitch',
   (label) => cy.findByLabelText(label).check(),
+);
+
+Cypress.Commands.add(
+  'findButton',
+  (name: string | RegExp) => cy.findByRole('button', { name }),
 );
 
 Cypress.Commands.add('reactComponent', {

@@ -5,17 +5,16 @@ it('shows printing help for first time users and as necessary', () => {
 
   void cy.window().then((win: Cypress.AUTWindow) => {
     const printStub = cy.stub(win, 'print');
-    void cy.findByRole('button', { name: /print\s+worksheet/i }).click().then(() =>
+    const printButton = () => cy.findButton(/print\s+worksheet/i);
+    printButton().click().then(() =>
       expect(printStub).not.to.be.called
     );
     cy.contains(/make sure to match/i);
-    void cy.findByRole('button', { name: /got\s+it/i }).click().then(() =>
+    cy.findButton(/got\s+it/i).click().then(() =>
       expect(printStub).to.be.called
     );
-    void cy.findByRole('button', { name: /print\s+worksheet/i }).then(() =>
+    printButton().click().then(() =>
       expect(printStub).to.be.calledTwice
     );
-
-    return printStub;
   });
 });

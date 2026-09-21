@@ -12,14 +12,14 @@ it('can set settings', () => {
   // Custom Paper Size
   cy.visitSettings();
   cy.findByRole('region', { name: /paper sizes/i }).within(() => {
-    cy.findByRole('button', { name: /add/i }).click();
+    cy.findButton(/add/i).click();
   });
 
   cy.findByRole('dialog', { name: /add/i }).within(() => {
     cy.findByLabelText(/name/i).clearType('Big Paper');
     cy.findByLabelText(/width/i).clearType('300');
     cy.findByLabelText(/height/i).clearType('400');
-    cy.findByRole('button', { name: /save/i }).click();
+    cy.findButton(/save/i).click();
   });
   // Check if we saved it
   cy.findByRole('list', { name: /paper sizes/i }).within(() => {

@@ -14,7 +14,7 @@ it('can visit all subpages', () => {
   cy.visitHome();
   cy.contains('Printables');
   cy.findByRole('link', { name: /calendar/i }).click();
-  cy.findByRole('button', { name: /print calendar/i });
+  cy.findButton(/print calendar/i);
 
   goBackHome();
 
@@ -81,10 +81,10 @@ it('can visit all subpages', () => {
 
   // Settings Page
   goBackHome();
-  cy.findByRole('button', { name: /open menu/i }).click();
+  cy.findButton(/open menu/i).click();
   cy.findByRole('navigation', { name: /sidebar/i })
     .find('a:contains("Settings")')
     .click();
-  cy.findByRole('button', { name: /close menu/i }).click();
+  cy.findButton(/close menu/i).click();
   cy.findByRole('heading', { name: /settings/i });
 });

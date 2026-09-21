@@ -43,9 +43,9 @@ it('can create a calendar', () => {
   cy.window().then((win: Cypress.AUTWindow) => {
     const printStub = cy.stub(win, 'print');
 
-    cy.findByRole('button', { name: /print\s+calendar/i }).click();
+    cy.findButton(/print\s+calendar/i).click();
     // eslint-disable-next-line cypress/unsafe-to-chain-command
-    return cy.findByRole('button', { name: /got\s+it/i }).click().then(() => {
+    return cy.findButton(/got\s+it/i).click().then(() => {
       // eslint-disable-next-line @typescript-eslint/no-unused-expressions
       return expect(printStub).to.be.called;
     });
