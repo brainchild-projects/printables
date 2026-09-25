@@ -1,7 +1,6 @@
 import React, {
-  ReactNode, ElementType, createElement, useState, useEffect, useRef,
+  ReactNode, ElementType, createElement, useRef, useMemo,
 } from 'react';
-import { usePaperOptions } from './PaperOptionsProvider.js';
 import PaperPage, { classAndKey, NodeWithClassName } from './PaperPage.js';
 import WorksheetFooter from './printElements/WorksheetFooter.js';
 import WorksheetHeader from './printElements/WorksheetHeader.js';
@@ -69,19 +68,16 @@ function wrappedContent<T>({
 
   let propsCallback = wrapperPropsCallback;
   if (isWrapperWithPropsCallback(wrapper)) {
-    propsCallback = (props, options) =>
-       
-      wrapperPropsCallback(
-        wrapper.propsCallback(props, options),
-        options,
-      );
+    propsCallback = (props, options) => wrapperPropsCallback(
+      wrapper.propsCallback(props, options),
+      options,
+    );
   }
 
   return (
     <div className="mpp-wrapper">
       {
         createElement(
-           
           wrapper!,
           {
             ...propsCallback(
@@ -165,49 +161,32 @@ function MultiPaperPage<T>({
   wrapperPropsCallback = passThrough,
 }: MultiPaperPageProps<T>): JSX.Element {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
-  const { options } = usePaperOptions();
-  const [isReady, setIsReady] = useState(false);
-  const [dataPages, setDataPages] = useState([data]);
-  const [pagingArgs, setPagingArgs] = useState<GatherPagesArgs<T> | null>(null);
-
-  useEffect(() => {
-    setDataPages([data]);
-    setIsReady(false);
-    setPagingArgs(null);
-  }, [data, options]);
-
-  useEffect(() => {
-    if (pagingArgs !== null) {
-      return;
+  const pagingArgs = useMemo<GatherPagesArgs<T> | null>(() => {
+    const wrapperEl = wrapperRef.current!;
+    if (wrapperEl === null) {
+      return null;
     }
 
-     
-    const wrapperEl = wrapperRef.current!;
-     
     const contentElement: HTMLDivElement = wrapperEl.querySelector('.printable-paper-content')!;
     const headerHeight = offsetHeight(wrapperEl.querySelector('.mpp-header'));
     const footerHeight = offsetHeight(wrapperEl.querySelector('.worksheet-footer'));
     const { columnCount } = getColumnProps(contentElement.querySelector('.mpp-wrapper > *'));
     const itemEls: NodeListOf<HTMLElement> = wrapperEl.querySelectorAll('.mpp-item');
     const itemHeights = Array.from(itemEls).map((el) => el.offsetHeight);
-    setPagingArgs({
+    return {
       data, itemHeights, columnCount, contentHeight: contentElement.clientHeight,
       headerHeight, footerHeight,
-    });
-  }, [options, data, pagingArgs]);
+    };
+  }, [data]);
 
-  useEffect(() => {
-    if (isReady) {
-      return;
-    }
-
+  const isReady = pagingArgs !== null;
+  const dataPages: T[][] = useMemo(() => {
     if (pagingArgs === null) {
-      return;
+      return [data];
     }
 
-    setDataPages(gatherPages(pagingArgs));
-    setIsReady(true);
-  }, [isReady, pagingArgs, data]);
+    return gatherPages(pagingArgs);
+  }, [pagingArgs]);
 
   let count = 0;
 
