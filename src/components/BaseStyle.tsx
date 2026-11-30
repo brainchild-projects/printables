@@ -1,8 +1,8 @@
 import React from 'react';
-import CssBaseline from '@mui/material/CssBaseline';
+import './normalize.css';
 
 function BaseStyle(): JSX.Element {
-  return <CssBaseline />;
+  return <></>;
 }
 
 export default BaseStyle;
