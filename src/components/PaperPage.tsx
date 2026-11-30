@@ -1,4 +1,4 @@
-import React, { ReactNode, cloneElement } from 'react';
+import React, { ReactNode, cloneElement, isValidElement } from 'react';
 import classNames from 'classnames';
 import { usePaperOptions } from './PaperOptionsProvider.js';
 import styleIt from './styleIt.js';
@@ -66,7 +66,7 @@ interface PaperPageProps {
 export type NodeWithClassName = React.ReactElement<{ className: string }>;
 
 function isNodeWithClassName(node: unknown): node is NodeWithClassName {
-  if (React.isValidElement(node)) {
+  if (isValidElement(node)) {
     return 'className' in (node as React.ReactElement).props;
   }
 
@@ -77,6 +77,7 @@ export function classAndKey(el: ReactNode, classAttribute: string, key: string |
   if (isNodeWithClassName(el)) {
     const { className } = el.props;
     const classNamesCombined = classNames(classAttribute, className as string | null);
+    // eslint-disable-next-line @eslint-react/no-clone-element -- TODO: think of a better implementation
     return cloneElement(el, { className: classNamesCombined, key });
   }
 

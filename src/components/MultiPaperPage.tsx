@@ -186,7 +186,7 @@ function MultiPaperPage<T>({
     }
 
     return gatherPages(pagingArgs);
-  }, [pagingArgs]);
+  }, [pagingArgs, data]);
 
   let count = 0;
 

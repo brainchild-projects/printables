@@ -1,32 +1,19 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
 import bestPractices from './eslint-best-practices.mjs';
-// import path from 'path';
-// import { fileURLToPath } from 'url';
-// import { fixupPluginRules } from '@eslint/compat';
-// import { FlatCompat } from '@eslint/eslintrc';
 
 import globals from 'globals';
 
 import cypress from 'eslint-plugin-cypress';
 import promiseModule from 'eslint-plugin-promise';
-import { importX } from 'eslint-plugin-import-x';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
 import react from '@eslint-react/eslint-plugin';
 import sonarjs from 'eslint-plugin-sonarjs';
-// eslint-disable-next-line import-x/namespace, import-x/default -- TODO: import-x has a problem parsing the exports
 import stylistic from '@stylistic/eslint-plugin';
 import vitest from '@vitest/eslint-plugin';
 import testingLibrary from 'eslint-plugin-testing-library';
 import tseslint from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
 import js from '@eslint/js';
-
-// const __dirname = path.dirname(fileURLToPath(import.meta.url));
-// const compat = new FlatCompat({
-//   baseDirectory: __dirname,
-//   recommendedConfig: js.configs.recommended,
-//   allConfig: js.configs.all
-// });
 
 const promise = promiseModule.configs['flat/recommended'];
 
@@ -52,7 +39,6 @@ const config = defineConfig([
     extends: [
       js.configs.recommended,
       promise,
-      importX.flatConfigs.recommended,
     ],
 
     plugins: {
@@ -114,7 +100,6 @@ const config = defineConfig([
     extends: [
       tseslint.configs['flat/recommended'],
       react.configs['recommended-typescript'],
-      importX.flatConfigs.typescript,
     ],
 
     plugins: {

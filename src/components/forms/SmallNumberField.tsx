@@ -1,4 +1,4 @@
-import React, { useState, ChangeEvent, useEffect } from 'react';
+import React, { useState, ChangeEvent } from 'react';
 import { FormControl, TextField } from '@mui/material';
 import './SmallNumberField.css';
 import generateId from '../../lib/generateId.js';
@@ -19,25 +19,29 @@ function SmallNumberField({
 }: SmallNumberFieldProps): JSX.Element {
   const theId = id ?? generateId('input-number', name);
   const theLabel = label ?? titleize(name);
-  const [valueS, setValueS] = useState(value);
+  const [displayValue, setDisplayValue] = useState(value);
+  const [prevValue, setPrevValue] = useState(value);
+
+  if (value !== prevValue) {
+    setPrevValue(value);
+    setDisplayValue(value);
+  }
+
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const val = event.target.value;
-    const parsed = parseFloat(val);
-    if (Number.isNaN(parsed)) {
-      setValueS(parsed);
-    } else {
-      setValueS(parsed);
+    const parsed = parseFloat(event.target.value);
+    setDisplayValue(parsed);
+
+    if (!Number.isNaN(parsed)) {
+      // Only trigger onChange when the value changed is a number
       onChange(parsed);
     }
   };
-  useEffect(() => {
-    setValueS(value);
-  }, [value]);
+
   return (
     <FormControl>
       <TextField
         id={theId}
-        value={valueS}
+        value={displayValue}
         name={name}
         margin="dense"
         onChange={handleChange}

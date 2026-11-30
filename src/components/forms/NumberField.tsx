@@ -1,5 +1,5 @@
 import { TextField } from '@mui/material';
-import React, { ChangeEvent, useEffect, useState } from 'react';
+import React, { ChangeEvent, useState } from 'react';
 import generateId from '../../lib/generateId.js';
 import parseEventValueAsFloat from '../../lib/parseEventValueAsFloat.js';
 import parseEventValueAsInt from '../../lib/parseEventValueAsInt.js';
@@ -25,10 +25,13 @@ function NumberField({
   const theId = id ?? generateId('input-number', name);
   const theLabel = label ?? titleize(name);
   const [showValue, setShowValue] = useState<number | string>(value);
+  const [prevValue, setPrevValue] = useState(value);
 
-  useEffect(() => {
-    setShowValue(showValue);
-  }, [value]);
+  if (value !== prevValue) {
+    setPrevValue(value);
+    setShowValue(value);
+  }
+
   return (
     <FieldSet spaced={spaced}>
       <TextField

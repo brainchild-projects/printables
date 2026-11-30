@@ -18,5 +18,6 @@
     "vs-code-prettier-eslint.prettierLast": "false",
     "[typescriptreact]": {
         "editor.defaultFormatter": "vscode.typescript-language-features"
-    } // set as "true" to run 'prettier' last not first
+    },
+    "js/ts.tsdk.path": "node_modules/typescript/lib" // set as "true" to run 'prettier' last not first
 }

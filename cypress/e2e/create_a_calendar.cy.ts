@@ -46,7 +46,6 @@ it('can create a calendar', () => {
     cy.findButton(/print\s+calendar/i).click();
     // eslint-disable-next-line cypress/unsafe-to-chain-command
     return cy.findButton(/got\s+it/i).click().then(() => {
-      // eslint-disable-next-line @typescript-eslint/no-unused-expressions
       return expect(printStub).to.be.called;
     });
   });
