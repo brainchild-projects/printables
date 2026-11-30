@@ -1,5 +1,5 @@
 import React, {
-  createContext, ReactNode, useContext, useEffect, useMemo, useState,
+  createContext, ReactNode, useContext, useMemo, useState,
 } from 'react';
 import LocalStore from '../lib/LocalStore.js';
 
@@ -42,20 +42,12 @@ function InstanceOptionsProvider({
   children,
   hasAlreadyPrinted = false,
 }: InstanceProps): JSX.Element {
-  const defaultOptions = {
-    ...defaultInstanceOptions,
-    hasAlreadyPrinted,
-  } as InstanceOptions;
-
-  const [instanceOptions, setInstanceOptions] = useState(defaultOptions);
-
-  useEffect(() => {
-    const savedData = optionsStore.get();
-    if (savedData) {
-      setInstanceOptions(savedData as unknown as InstanceOptions);
+  const [instanceOptions, setInstanceOptions] = useState<InstanceOptions>(() => (
+    optionsStore.get() ?? {
+      ...defaultInstanceOptions,
+      hasAlreadyPrinted,
     }
-    // eslint-disable-next-line @eslint-react/exhaustive-deps
-  }, [setInstanceOptions]);
+  ));
 
   const instanceOptionsValue = useMemo(() => {
     const setOptions = (options: InstanceOptions) => {

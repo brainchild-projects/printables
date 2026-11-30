@@ -170,7 +170,11 @@ const config = defineConfig([
       'cypress/**/*.cy.ts',
       'cypress/support/commands.ts',
     ],
-    ...cypress.configs.recommended,
+    extends: [cypress.configs.recommended],
+    rules: {
+      'promise/always-return': 'off',
+      'promise/catch-or-return': 'off',
+    },
   }
 ]);
 

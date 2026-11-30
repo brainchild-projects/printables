@@ -1,5 +1,5 @@
 import React, {
-  createContext, ReactNode, useContext, useEffect, useMemo, useState,
+  createContext, ReactNode, useContext, useMemo, useState,
 } from 'react';
 import LocalStore from '../lib/LocalStore.js';
 import PaperSize, { Orientation, PaperSizeJSON } from '../lib/PaperSize.js';
@@ -85,15 +85,9 @@ function PaperOptionsProvider({
     scale,
   } as PaperOptions;
 
-  const [paperOptions, setPaperOptions] = useState(defaultOptions);
-
-  useEffect(() => {
-    const savedData = optionsStore.get();
-    if (savedData) {
-      setPaperOptions(savedData as unknown as PaperOptions);
-    }
-    // eslint-disable-next-line @eslint-react/exhaustive-deps
-  }, [setPaperOptions, optionsKey]);
+  const [paperOptions, setPaperOptions] = useState<PaperOptions>(
+    () => optionsStore.get() ?? defaultOptions,
+  );
 
   const paperOptionsValue = useMemo(() => {
     const setOptions = (options: PaperOptions) => {
