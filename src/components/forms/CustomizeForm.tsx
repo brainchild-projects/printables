@@ -33,12 +33,12 @@ function timeStamp(): string {
 }
 
 function generatePDF(name: string, options: PaperOptions): void {
-  const element = document.querySelector('#paper-preview');
+  const element = document.querySelector('#paper-preview') as HTMLElement | null;
   if (element !== null) {
     element.classList.add('print-ready');
     html2pdf(element, {
       filename: `${name} ${timeStamp()}`,
-      pagebreak: { mode: 'css' },
+      pagebreak: { mode: ['css'] },
       html2canvas: {
         scale: 3,
       },
@@ -79,11 +79,12 @@ function CustomizeForm({
   };
 
   const onPrintingHelpClose = () => {
-    setShowPrintingHelp(false);
+    // setShowPrintingHelp(false);
     if (!hasAlreadyPrinted) {
       setInstanceOptions({ hasAlreadyPrinted: true });
       window.print();
     }
+    setShowPrintingHelp(false);
   };
 
   const onChangePaperSize = (size: PaperSize) => {

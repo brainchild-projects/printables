@@ -1,8 +1,10 @@
-import { ReactNode, useCallback, useEffect, useRef, useState, useMemo } from 'react';
+import { ReactNode, useCallback, useMemo } from 'react';
+import styleIt from '../styleIt.js';
 import ReactModal from 'react-modal';
 import classNames from 'classnames';
-import styleIt from '../styleIt.js';
 import Paper from './Paper.js';
+
+const CLOSE_TIMEOUT_MS = 250;
 
 const styles = styleIt(() => ({
   root: {
@@ -46,103 +48,56 @@ const styles = styleIt(() => ({
   },
 }));
 
-type ModalDialogProps = {
-  title: string;
+type ModalProps = {
   children: ReactNode;
+
+  /**
+   * Whether the modal should be open or not
+   */
   open: boolean;
-  closeButtonText?: string;
+
+  /**
+   * Callback when the modal is requested to be closed
+   */
   onClose: VoidFunction;
-  noPaper: boolean;
-  onSubmit?: VoidFunction | undefined;
-  autoFocus: boolean;
-} & Omit<ReactModal['props'], 'isOpen' | 'onRequestClose' | 'portalClass=Name'>;
 
-function findFirstInput(): HTMLInputElement | null {
-  return document.querySelector<HTMLInputElement>('[role="dialog"] input');
+  /**
+   * Whether to wrap the body in a Paper element
+   */
+  noPaper?: boolean;
+
+  /**
+   * Whether to autofocus on the first text field element on modal open
+   */
+  autoFocus?: boolean;
+};
+
+function getAppElement(): HTMLElement {
+  return document.getElementById('root') ?? document.querySelector('body') as HTMLElement;
 }
 
-function useTransitions(onClose: VoidFunction, autoFocus: boolean, open: boolean) {
-  const [focused, setFocused] = useState<boolean>(false);
-  const [closing, setClosing] = useState<boolean>(false);
-  const [myOpen, setMyOpen] = useState<boolean>(open);
-  const overlayRef = useRef<HTMLDivElement | null>(null);
-
-  const closeListener: EventListenerOrEventListenerObject = (e: Event) => {
-    const el = e.target as HTMLDivElement;
-    if (el?.matches('.ReactModal__Overlay--before-close')) {
-      if (open) {
-        onClose();
-      }
-      setMyOpen(false);
-    }
-  };
-
-  const onFocus = autoFocus ? () => {
-    setClosing(false);
-    if (!focused) {
-      findFirstInput()?.focus();
-      setFocused(true);
-      const current = overlayRef?.current as HTMLDivElement;
-      current?.addEventListener('transitionend', closeListener);
-    }
-  } : undefined;
-
-  const closeFocusFunc = async () => {
-    setClosing(true);
-    if (autoFocus) {
-      setFocused(false);
-    }
-  };
-
-  const closeFocus = useCallback(closeFocusFunc, [autoFocus]);
-
-  useEffect(() => {
-    if (myOpen && !open) {
-      closeFocus();
-    } else {
-      setMyOpen(open);
-    }
-  }, [closeFocus, myOpen, open]);
-
-  const afterClose = () => {
-    if (overlayRef) {
-      overlayRef.current?.removeEventListener('transitionend', closeListener);
-    }
-  };
-
-  return { onFocus, closeFocus, closing, overlayRef, afterClose, myOpen };
-}
-
-function ModalDialog({
-  children, open, onClose, autoFocus = false, noPaper = false, ...other
-}: ModalDialogProps): JSX.Element {
-  const transProps = useTransitions(onClose, autoFocus, open);
-  const appElement = useMemo(
-    () => document.getElementById('root') ?? document.querySelector('body') as HTMLElement,
-    [],
-  );
-  const { closeFocus, onFocus, closing, overlayRef, afterClose, myOpen } = transProps;
+function Modal({
+  children, open, onClose, autoFocus = false, noPaper = false,
+}: ModalProps): JSX.Element {
   const classes = styles();
+  const appElement = useMemo(getAppElement, []);
+
+  const afterOpen = useCallback((obj?: ReactModal.OnAfterOpenCallbackOptions) => {
+    if (autoFocus) {
+      obj?.contentEl.querySelector<HTMLInputElement>('input')?.focus();
+    }
+  }, [autoFocus]);
 
   return (
     <ReactModal
-      isOpen={myOpen}
-      onRequestClose={closeFocus}
-      onAfterOpen={autoFocus ? onFocus : undefined}
+      isOpen={open}
+      closeTimeoutMS={CLOSE_TIMEOUT_MS}
+      onAfterOpen={afterOpen}
+      onRequestClose={onClose}
       portalClassName={classNames(classes.root, 'no-print')}
       appElement={appElement}
       className={classes.content}
-      overlayClassName={classNames(
-        classes.overlay,
-        { 'ReactModal__Overlay--before-close': closing },
-      )}
-      overlayRef={(node) => {
-        if (overlayRef !== null) {
-          overlayRef.current = node;
-        }
-      }}
-      onAfterClose={afterClose}
-      {...other}
+      overlayClassName={classes.overlay}
     >
       {
         noPaper ? children : (<Paper className={classes.paper}>{children}</Paper>)
@@ -151,11 +106,4 @@ function ModalDialog({
   );
 }
 
-ModalDialog.defaultProps = {
-  closeButtonText: 'Done',
-  onSubmit: undefined,
-};
-
-export default ModalDialog;
-
-
+export default Modal;

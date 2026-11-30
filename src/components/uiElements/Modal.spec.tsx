@@ -1,77 +1,206 @@
-/* eslint vitest/no-standalone-expect: ["error", { "additionalTestBlockFunctions": ["it"] }] */
-import { it, describe, expect } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
+import { ReactElement, useState } from 'react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import Modal from './Modal.js';
-import createWrapper from '../../testing/createWrapper.js';
-import { TestSetup } from '../../testing/TestSetup.js';
 
-describe('Modal', () => {
-  const setup = new TestSetup({
-    open: false,
-    autoFocus: false,
-  }, ({ open, autoFocus }) => render(
-    <Modal
-      title="Foo"
-      open={open}
-      onClose={() => { }}
-      noPaper={false}
-      autoFocus={autoFocus}
-    >
-      <h1 data-testid="greeting">Hello</h1>
-      <label htmlFor="name-field">Name</label>
-      <input type="text" id="name-field" name="name" /><br />
+type ModalWrapperParams = Parameters<typeof Modal>[0];
 
-      <label htmlFor="email-field">Email</label>
-      <input type="email" id="email-field" name="email" /><br />
-    </Modal>
-  ));
+function ModalWrapper({ open: initialOpen, onClose, ...other }: ModalWrapperParams) {
+  const [openModal, setOpenModal] = useState(initialOpen);
+  const toggleModal = () => setOpenModal((prev) => !prev);
+  const handleClose = () => {
+    onClose();
+    setOpenModal(false);
+  };
 
-  const wrap = createWrapper(() => {
-    setup.runSetupOnce();
+  return (
+    <>
+      <button onClick={toggleModal}>Toggle Modal</button>
+      <Modal {...other} open={openModal} onClose={handleClose} />
+    </>
+  );
+}
+
+const voidFn = () => { };
+
+describe('Modal2', () => {
+  let rootElement: HTMLDivElement;
+
+  beforeEach(() => {
+    rootElement = document.createElement('div');
+    rootElement.id = 'root';
+    document.body.appendChild(rootElement);
   });
 
   afterEach(() => {
-    setup.reset();
+    rootElement.remove();
   });
 
-  it('should start out as not open', wrap(() => {
-    expect(screen.queryByTestId('greeting')).not.toBeInTheDocument();
-  }));
+  function renderInRoot(ui: ReactElement) {
+    return render(ui, { container: rootElement });
+  }
 
-  describe('when the modal is opened', () => {
-    beforeEach(() => {
-      setup.override({ open: true });
-    });
+  test('hidden when not open', () => {
+    renderInRoot(
+      <Modal open={false} onClose={voidFn}>
+        <h1>Hello</h1>
+      </Modal>,
+    );
+    expect(screen.queryByText('Hello')).not.toBeInTheDocument();
+  });
 
-    it('should start out as open', wrap(async () => {
-      // There's an animation delay where the modal eventually shows up
-      await waitFor(() =>
-        expect(screen.getByText('Hello')).toBeVisible()
+  test('can be opened', async () => {
+    renderInRoot(
+      <ModalWrapper open={false} onClose={voidFn}>
+        <h1>Hello</h1>
+      </ModalWrapper>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /toggle modal/i }));
+    await waitFor(() =>
+      expect(screen.getByText('Hello')).toBeVisible(),
+    );
+  });
+
+  test('can start out as open', async () => {
+    renderInRoot(
+      <Modal open={true} onClose={voidFn}>
+        <h1>Hello</h1>
+      </Modal>,
+    );
+    await waitFor(() =>
+      expect(screen.getByText('Hello')).toBeVisible(),
+    );
+  });
+
+  test('no field focused if autoFocus is false', async () => {
+    renderInRoot(
+      <Modal open={true} onClose={voidFn}>
+        <label htmlFor="name-field">Name</label>
+        <input type="text" id="name-field" name="name" /><br />
+
+        <label htmlFor="email-field">Email</label>
+        <input type="email" id="email-field" name="email" /><br />
+      </Modal>,
+    );
+    await waitFor(() =>
+      expect(screen.getByLabelText(/name/i)).toBeVisible(),
+    );
+    expect(screen.getByLabelText(/name/i)).not.toHaveFocus();
+    expect(screen.getByLabelText(/email/i)).not.toHaveFocus();
+  });
+
+  test('first text input field is focused if autoFocus is true', async () => {
+    renderInRoot(
+      <Modal open={true} onClose={voidFn} autoFocus={true}>
+        <label htmlFor="name-field">Name</label>
+        <input type="text" id="name-field" name="name" /><br />
+
+        <label htmlFor="email-field">Email</label>
+        <input type="email" id="email-field" name="email" /><br />
+      </Modal>,
+    );
+    await waitFor(() =>
+      expect(screen.getByLabelText(/name/i)).toHaveFocus(),
+    );
+    expect(screen.getByLabelText(/email/i)).not.toHaveFocus();
+  });
+
+  test('focuses the first input again when reopened with autoFocus', async () => {
+    renderInRoot(
+      <ModalWrapper open={false} onClose={voidFn} autoFocus={true}>
+        <label htmlFor="name-field">Name</label>
+        <input type="text" id="name-field" name="name" />
+      </ModalWrapper>,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: /toggle modal/i }));
+    await waitFor(() =>
+      expect(screen.getByLabelText(/name/i)).toHaveFocus(),
+    );
+
+    await userEvent.keyboard('[Escape]');
+    await waitFor(() =>
+      expect(screen.queryByLabelText(/name/i)).not.toBeInTheDocument(),
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: /toggle modal/i }));
+    await waitFor(() =>
+      expect(screen.getByLabelText(/name/i)).toHaveFocus(),
+    );
+  });
+
+  test('calls onClose and unmounts when Escape is pressed', async () => {
+    const onCloseSpy = vi.fn();
+
+    function Wrap() {
+      const [open, setOpen] = useState(true);
+      const handleClose = () => {
+        onCloseSpy();
+        setOpen(false);
+      };
+
+      return (
+        <div data-testid="back">
+          <Modal open={open} onClose={handleClose}>
+            <h1>Hello</h1>
+          </Modal>
+        </div>
       );
-    }));
+    }
 
-    it('should not focus on any input field', wrap(async () => {
-      await waitFor(() =>
-        expect(screen.getByLabelText(/name/i)).toBeVisible()
+    renderInRoot(<Wrap />);
+    await waitFor(() =>
+      expect(screen.getByText('Hello')).toBeVisible(),
+    );
+
+    await userEvent.keyboard('[Escape]');
+
+    expect(onCloseSpy).toHaveBeenCalledTimes(1);
+    await waitFor(() =>
+      expect(screen.queryByText(/hello/i)).not.toBeInTheDocument(),
+    );
+  });
+
+  test('closes and unmounts when close button inside modal is clicked', async () => {
+    const onCloseSpy = vi.fn();
+
+    function Wrap() {
+      const [open, setOpen] = useState(true);
+      const handleClose = () => {
+        onCloseSpy();
+        setOpen(false);
+      };
+
+      return (
+        <Modal open={open} onClose={handleClose}>
+          <h1>Hello</h1>
+          <button onClick={handleClose}>Close</button>
+        </Modal>
       );
+    }
 
-      expect(screen.getByLabelText(/name/i)).not.toHaveFocus()
-      expect(screen.getByLabelText(/email/i)).not.toHaveFocus()
-    }));
+    renderInRoot(<Wrap />);
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /close/i })).toBeVisible(),
+    );
 
-    describe('when the modal is set to autoFocus', () => {
-      beforeEach(() => {
-        setup.override({ autoFocus: true });
-      });
+    await userEvent.click(screen.getByRole('button', { name: /close/i }));
 
-      it('should focus on the first input', wrap(async () => {
-        await waitFor(() =>
-          expect(screen.getByLabelText(/name/i)).toBeVisible()
-        );
+    expect(onCloseSpy).toHaveBeenCalledTimes(1);
+    await waitFor(() =>
+      expect(screen.queryByText('Hello')).not.toBeInTheDocument(),
+    );
+  });
 
-        expect(screen.getByLabelText(/name/i)).toHaveFocus()
-        expect(screen.getByLabelText(/email/i)).not.toHaveFocus()
-      }));
-    });
+  test('renders children when noPaper is true', async () => {
+    renderInRoot(
+      <Modal open={true} onClose={voidFn} noPaper={true}>
+        <h1>Hello</h1>
+      </Modal>,
+    );
+    await waitFor(() =>
+      expect(screen.getByText('Hello')).toBeVisible(),
+    );
   });
 });
