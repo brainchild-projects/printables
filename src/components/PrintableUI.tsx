@@ -15,10 +15,6 @@ const pageStyles = styleIt(() => ({
     maxWidth: '100vw',
     padding: [0, 16],
 
-    '& > .MuiGrid-item': {
-      paddingTop: 0,
-      paddingBottom: 0,
-    },
     '&.grid-container > .grid-item': {
       paddingTop: 0,
       paddingBottom: 0,

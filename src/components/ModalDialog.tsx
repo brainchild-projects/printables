@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import Button from '@mui/material/Button';
+import Button from './uiElements/Button.js';
 import Modal from './uiElements/Modal.js';
 import DialogTitle from './uiElements/DialogTitle.js';
 import DialogContent from './uiElements/DialogContent.js';
