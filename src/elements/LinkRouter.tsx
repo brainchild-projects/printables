@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link as RouterLink } from 'react-router-dom';
-import Link from '@mui/material/Link';
+import Link from '../components/uiElements/Link.js';
 
 interface LinkRouterProps {
   to: string,

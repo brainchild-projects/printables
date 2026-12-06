@@ -1,7 +1,7 @@
-import { Link } from '@mui/material';
 import classNames from 'classnames';
 import React, { useEffect, useState } from 'react';
 import styleIt from '../../components/styleIt.js';
+import Link from '../../components/uiElements/Link.js';
 import Typography from '../../components/uiElements/Typography.js';
 
 const styles = styleIt(() => ({
