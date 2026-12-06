@@ -1,6 +1,6 @@
 import React, { FormEvent, useState } from 'react';
-import { Button } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
+import { Plus } from 'lucide-react';
+import Button from '../../components/uiElements/Button.js';
 import SettingsData from './SettingsData.js';
 import SelectPaperSizeField from '../../components/forms/SelectPaperSizeField.js';
 import FormContainer from '../../components/forms/FormContainer.js';
@@ -87,7 +87,7 @@ function SettingsForm({
             <Button
               variant="contained"
               color="primary"
-              startIcon={<AddIcon>Add</AddIcon>}
+              startIcon={<Plus size={20} />}
               onClick={() => setOpenPaperSizesDialog(true)}
             >
               Add

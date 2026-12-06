@@ -1,19 +1,22 @@
 import React, { useState } from 'react';
 
 import {
-  Drawer, IconButton,
+  Drawer,
   Collapse,
 } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBackOutlined';
-import ExpandLess from '@mui/icons-material/ExpandLess';
-import ExpandMore from '@mui/icons-material/ExpandMore';
-import SettingsIcon from '@mui/icons-material/Settings';
+import {
+  ArrowLeft,
+  ChevronDown,
+  ChevronUp,
+  Settings,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { LinkMap } from '../lib/linkMap.js';
 import { SectionLinks } from '../lib/LinkAndLoaderInterface.js';
 import ListItemLink from './ListItemLink.js';
 import styleIt from './styleIt.js';
 import Box from './uiElements/Box.js';
+import IconButton from './uiElements/IconButton.js';
 import List from './uiElements/List.js';
 import ListItem from './uiElements/ListItem.js';
 import ListItemIcon from './uiElements/ListItemIcon.js';
@@ -62,7 +65,7 @@ function ExpandableLinks({
     <>
       <ListItem button onClick={toggle}>
         <ListItemText>{label}</ListItemText>
-        {open ? <ExpandLess /> : <ExpandMore />}
+        {open ? <ChevronUp /> : <ChevronDown />}
       </ListItem>
       <Collapse in={open}>
         <List>
@@ -101,8 +104,8 @@ function Sidebar({ open, onClose, linkMap }: SidebarProps): JSX.Element {
     // variant="persistent"
     >
       <Box>
-        <IconButton onClick={onClose} aria-label="Close Menu" size="large">
-          <ArrowBackIcon />
+        <IconButton onClick={onClose} aria-label="Close Menu" size="large" color="inherit">
+          <ArrowLeft />
         </IconButton>
       </Box>
       <Divider dark />
@@ -128,7 +131,7 @@ function Sidebar({ open, onClose, linkMap }: SidebarProps): JSX.Element {
             to="/settings"
           >
             <ListItemIcon>
-              <SettingsIcon />
+              <Settings />
             </ListItemIcon>
             <ListItemText>Settings</ListItemText>
           </ListItem>

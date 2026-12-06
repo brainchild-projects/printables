@@ -1,24 +1,20 @@
 import React, { useState } from 'react';
 import {
   AppBar,
-  IconButton,
   Toolbar,
   createTheme,
   ThemeProvider,
   StyledEngineProvider,
   adaptV4Theme,
 } from '@mui/material';
-import MenuIcon from '@mui/icons-material/Menu';
-import GitHubIcon from '@mui/icons-material/GitHub';
+import { Code, Menu } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import classNames from 'classnames';
 import { LinkMap } from '../lib/linkMap.js';
 import Sidebar from './Sidebar.js';
 import styleIt from './styleIt.js';
+import IconButton from './uiElements/IconButton.js';
 import Typography from './uiElements/Typography.js';
-
-// eslint-disable-next-line no-console
-console.log('MUI Icons Check:', typeof MenuIcon === 'object' && 'default' in MenuIcon);
 
 const styles = styleIt(() => ({
   appBar: {
@@ -74,7 +70,7 @@ function PrintablesAppBar({ linkMap }: PrintablesAppBarProps): JSX.Element {
                 aria-label="Open Menu"
                 onClick={toggleDrawer}
                 size="large">
-                <MenuIcon />
+                <Menu />
               </IconButton>
               <Typography variant="h6" className={classes.title} color="inherit">
                 <Link to="/" className={classes.homeLink}>
@@ -87,8 +83,10 @@ function PrintablesAppBar({ linkMap }: PrintablesAppBarProps): JSX.Element {
                   component="a"
                   href="https://github.com/brainchild-projects/printables"
                   target="_blank"
+                  aria-label="Source Code"
+                  title="Source Code"
                   size="large">
-                  <GitHubIcon />
+                  <Code />
                 </IconButton>
               </div>
             </Toolbar>

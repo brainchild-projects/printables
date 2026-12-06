@@ -1,8 +1,7 @@
 import React from 'react';
-import { IconButton } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import DeleteIcon from '@mui/icons-material/Delete';
+import { Pencil, Trash2 } from 'lucide-react';
 import PaperSize from '../../lib/PaperSize.js';
+import IconButton from '../../components/uiElements/IconButton.js';
 import Paper from '../../components/uiElements/Paper.js';
 import List from '../../components/uiElements/List.js';
 import ListItem from '../../components/uiElements/ListItem.js';
@@ -28,11 +27,11 @@ function PaperSizeList({ paperSizes, onEdit, onDelete }: PaperSizeListProps): JS
           secondary={`${width}mm × ${height}mm`}
         />
         <ListItemSecondaryAction>
-          <IconButton onClick={() => onEdit(size)} size="large">
-            <EditIcon />
+          <IconButton aria-label={`Edit ${name}`} onClick={() => onEdit(size)} size="large">
+            <Pencil />
           </IconButton>
-          <IconButton onClick={() => onDelete(size)} size="large">
-            <DeleteIcon />
+          <IconButton aria-label={`Delete ${name}`} onClick={() => onDelete(size)} size="large">
+            <Trash2 />
           </IconButton>
         </ListItemSecondaryAction>
       </ListItem>

@@ -4,9 +4,8 @@ type ClassNames = string;
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- Solves the circular type
 interface MyRecord<T> extends Record<ClassNames, T> { }
 
-// TODO: This is a hack to get around the fact that TypeScript doesn't support recursive types
 export type BasicStyleProp = string | number | number[];
-export type StyleProps = MyRecord<StyleProps> | BasicStyleProp;
+export type StyleProps = MyRecord<StyleProps> | string | number | number[];
 export type StyleRecords = Record<ClassNames, StyleProps>;
 export type StyleDefinitionsFunc<T extends StyleRecords> = () => T;
 export type StyleDefinitionCallback = (key: string, declarations: StyleRecords) => string;

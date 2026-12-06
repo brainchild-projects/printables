@@ -1,9 +1,9 @@
 import classNames from 'classnames';
 import React, { ComponentPropsWithRef, ReactNode } from 'react';
-import { IconButton } from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
+import { X } from 'lucide-react';
 import styleIt from '../styleIt.js';
 import AnyTag from './AnyTag.js';
+import IconButton from './IconButton.js';
 import Typography from './Typography.js';
 
 const styles = styleIt(() => ({
@@ -52,7 +52,7 @@ function DialogTitle<Tag extends AnyTag>({
           className={classes.closeButton}
           onClick={onClose as VoidFunction}
           size="large">
-          <CloseIcon />
+          <X />
         </IconButton>
       ) : null}
     </Component>
