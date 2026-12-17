@@ -1,7 +1,7 @@
-import { TextField as MuiTextField } from '@mui/material';
 import React, { ChangeEvent } from 'react';
 import generateId from '../../lib/generateId.js';
 import titleize from '../../lib/titlelize.js';
+import LocalTextField from '../uiElements/TextField.js';
 import FieldSet from './FieldSet.js';
 
 interface TextFieldProps {
@@ -20,7 +20,7 @@ function TextField({
   const theLabel = label ?? titleize(name);
   return (
     <FieldSet spaced={spaced}>
-      <MuiTextField
+      <LocalTextField
         name={name}
         id={theId}
         label={theLabel}

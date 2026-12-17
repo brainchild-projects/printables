@@ -1,8 +1,9 @@
 import React, { useState, ChangeEvent } from 'react';
-import { FormControl, TextField } from '@mui/material';
 import './SmallNumberField.css';
 import generateId from '../../lib/generateId.js';
 import titleize from '../../lib/titlelize.js';
+import FormControl from '../uiElements/FormControl.js';
+import TextField from '../uiElements/TextField.js';
 
 interface SmallNumberFieldProps {
   name: string;

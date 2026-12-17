@@ -1,9 +1,9 @@
-import { TextField } from '@mui/material';
 import React, { ChangeEvent, useState } from 'react';
 import generateId from '../../lib/generateId.js';
 import parseEventValueAsFloat from '../../lib/parseEventValueAsFloat.js';
 import parseEventValueAsInt from '../../lib/parseEventValueAsInt.js';
 import titleize from '../../lib/titlelize.js';
+import TextField from '../uiElements/TextField.js';
 import FieldSet from './FieldSet.js';
 
 interface NumberFieldProps {
