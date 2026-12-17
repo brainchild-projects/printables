@@ -1,5 +1,5 @@
-import Collapse from '@mui/material/Collapse';
-import Alert from '@mui/material/Alert';
+import Collapse from '../uiElements/Collapse.js';
+import Alert from '../uiElements/Alert.js';
 import React, { FormEvent, ReactNode } from 'react';
 import styleIt from '../styleIt.js';
 
