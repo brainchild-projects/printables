@@ -34,6 +34,6 @@ const theme = {
     successText: 'rgb(30, 70, 32)',
     successIcon: '#4caf50',
   },
-};
+} as const;
 
 export default theme;
