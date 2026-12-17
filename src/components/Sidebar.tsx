@@ -1,9 +1,4 @@
 import React, { useState } from 'react';
-
-import {
-  Drawer,
-  Collapse,
-} from '@mui/material';
 import {
   ArrowLeft,
   ChevronDown,
@@ -16,6 +11,8 @@ import { SectionLinks } from '../lib/LinkAndLoaderInterface.js';
 import ListItemLink from './ListItemLink.js';
 import styleIt from './styleIt.js';
 import Box from './uiElements/Box.js';
+import Collapse from './uiElements/Collapse.js';
+import Drawer from './uiElements/Drawer.js';
 import IconButton from './uiElements/IconButton.js';
 import List from './uiElements/List.js';
 import ListItem from './uiElements/ListItem.js';

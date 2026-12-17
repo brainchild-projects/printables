@@ -1,19 +1,13 @@
 import React, { useState } from 'react';
-import {
-  AppBar,
-  Toolbar,
-  createTheme,
-  ThemeProvider,
-  StyledEngineProvider,
-  adaptV4Theme,
-} from '@mui/material';
 import { Code, Menu } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import classNames from 'classnames';
 import { LinkMap } from '../lib/linkMap.js';
 import Sidebar from './Sidebar.js';
 import styleIt from './styleIt.js';
+import AppBar from './uiElements/AppBar.js';
 import IconButton from './uiElements/IconButton.js';
+import Toolbar from './uiElements/Toolbar.js';
 import Typography from './uiElements/Typography.js';
 
 const styles = styleIt(() => ({
@@ -36,12 +30,6 @@ const styles = styleIt(() => ({
   },
 }));
 
-const theme = createTheme(adaptV4Theme({
-  palette: {
-    mode: 'dark',
-  },
-}));
-
 interface PrintablesAppBarProps {
   linkMap: LinkMap;
 }
@@ -60,44 +48,40 @@ function PrintablesAppBar({ linkMap }: PrintablesAppBarProps): JSX.Element {
 
   return (
     <div className={classNames(classes.wrap, 'no-print')}>
-      <StyledEngineProvider injectFirst>
-        <ThemeProvider theme={theme}>
-          <AppBar position="fixed" className={classes.appBar}>
-            <Toolbar>
-              <IconButton
-                edge="start"
-                color="inherit"
-                aria-label="Open Menu"
-                onClick={toggleDrawer}
-                size="large">
-                <Menu />
-              </IconButton>
-              <Typography variant="h6" className={classes.title} color="inherit">
-                <Link to="/" className={classes.homeLink}>
-                  Printables
-                </Link>
-              </Typography>
-              <div>
-                <IconButton
-                  color="inherit"
-                  component="a"
-                  href="https://github.com/brainchild-projects/printables"
-                  target="_blank"
-                  aria-label="Source Code"
-                  title="Source Code"
-                  size="large">
-                  <Code />
-                </IconButton>
-              </div>
-            </Toolbar>
-          </AppBar>
-          <Sidebar
-            open={openSidebar}
-            onClose={closeDrawer}
-            linkMap={linkMap}
-          />
-        </ThemeProvider>
-      </StyledEngineProvider>
+      <AppBar position="fixed" className={classes.appBar}>
+        <Toolbar>
+          <IconButton
+            edge="start"
+            color="inherit"
+            aria-label="Open Menu"
+            onClick={toggleDrawer}
+            size="large">
+            <Menu />
+          </IconButton>
+          <Typography variant="h6" className={classes.title} color="inherit">
+            <Link to="/" className={classes.homeLink}>
+              Printables
+            </Link>
+          </Typography>
+          <div>
+            <IconButton
+              color="inherit"
+              component="a"
+              href="https://github.com/brainchild-projects/printables"
+              target="_blank"
+              aria-label="Source Code"
+              title="Source Code"
+              size="large">
+              <Code />
+            </IconButton>
+          </div>
+        </Toolbar>
+      </AppBar>
+      <Sidebar
+        open={openSidebar}
+        onClose={closeDrawer}
+        linkMap={linkMap}
+      />
     </div>
   );
 }
