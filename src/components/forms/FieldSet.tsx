@@ -1,6 +1,7 @@
 import React, { ReactNode } from 'react';
-import { FormControl, InputLabel } from '@mui/material';
 import styleIt from '../styleIt.js';
+import FormControl from '../uiElements/FormControl.js';
+import InputLabel from '../uiElements/InputLabel.js';
 
 const styles = styleIt(() => ({
   formControl: {

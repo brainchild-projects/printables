@@ -1,8 +1,8 @@
-import { Select } from '@mui/material';
 import React from 'react';
 import generateId from '../../lib/generateId.js';
 import HtmlFieldChangeEvent from '../../lib/HtmlFieldChangeEvent.js';
 import titleize from '../../lib/titlelize.js';
+import Select from '../uiElements/Select.js';
 import FieldSet from './FieldSet.js';
 
 interface SelectFieldProps<T extends string> {

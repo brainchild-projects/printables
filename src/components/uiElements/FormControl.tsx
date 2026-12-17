@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import React, { ReactNode } from 'react';
 import styleIt from '../styleIt.js';
+import theme from './theme.js';
 
 export type FormControlVariant = 'standard' | 'outlined' | 'filled';
 export type FormControlMargin = 'none' | 'dense' | 'normal';
@@ -12,9 +13,19 @@ const styles = styleIt(() => ({
     position: 'relative',
     minWidth: 0,
     padding: 0,
-    margin: 0,
+    margin: [8, 0, 0, 0],
     border: 0,
     verticalAlign: 'top',
+
+    // The following is a workaround but this syntax does not work. (I think)
+    '& &': {
+      marginTop: 0,
+    },
+
+    '&:focus-within .inputLabel': {
+      color: theme.colors.primary,
+    },
+
   },
   '!.formControl-fullWidth': {
     width: '100%',
