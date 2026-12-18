@@ -1,7 +1,8 @@
 import React, { ChangeEvent } from 'react';
-import { FormControlLabel, Switch } from '@mui/material';
 import generateId from '../../lib/generateId.js';
 import titleize from '../../lib/titlelize.js';
+import FormControlLabel from '../uiElements/FormControlLabel.js';
+import Switch from '../uiElements/Switch.js';
 
 interface SwitchFieldProps {
   name: string;
