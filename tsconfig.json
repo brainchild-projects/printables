@@ -32,8 +32,6 @@
   "include": [
     "src",
     "src/custom.d.ts",
-    "cypress.config.ts",
-    "cypress.config.ci.ts",
     "vite.config.ts",
     "vitest.setup.ts"
   ]

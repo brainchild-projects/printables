@@ -106,7 +106,9 @@ const config = defineConfig([
       parser: tsParser,
 
       parserOptions: {
-        projectService: true,
+        projectService: {
+          allowDefaultProject: ['cypress.config.ts', 'cypress.config.ci.ts'],
+        },
         ecmaVersion: 'latest',
         sourceType: 'module',
         // project: "./tsconfig.json",

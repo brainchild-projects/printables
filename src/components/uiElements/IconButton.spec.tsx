@@ -1,6 +1,6 @@
 import { FormEvent } from 'react';
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { userEvent } from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 import IconButton from './IconButton.js';
 
@@ -16,7 +16,8 @@ describe('IconButton', () => {
     const button = screen.getByRole('button', { name: 'Menu' });
     expect(button).toHaveAttribute('type', 'button');
 
-    await userEvent.click(button);
+    const user = userEvent.setup();
+    await user.click(button);
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
@@ -32,7 +33,8 @@ describe('IconButton', () => {
       </form>,
     );
 
-    await userEvent.click(screen.getByRole('button', { name: 'Help' }));
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Help' }));
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(onSubmit).not.toHaveBeenCalled();
   });

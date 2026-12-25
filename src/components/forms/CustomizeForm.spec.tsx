@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
-import userEvent from '@testing-library/user-event';
+import { userEvent } from '@testing-library/user-event';
 import CustomizeForm from './CustomizeForm.js';
 import InstanceOptionsProvider from '../InstanceSettingsProvider.js';
 
@@ -53,7 +53,10 @@ describe('CustomizeForm', () => {
     });
 
     describe('when print help button is clicked', () => {
-      beforeEach(() => userEvent.click(screen.getByLabelText('Printing Tips')));
+      beforeEach(async () => {
+        const user = userEvent.setup();
+        await user.click(screen.getByLabelText('Printing Tips'));
+      });
 
       it('shows printing help text dialog', () => {
         expect(screen.getByText(/Make sure to match/i)).toBeInTheDocument();

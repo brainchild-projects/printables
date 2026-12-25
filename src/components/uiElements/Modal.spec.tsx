@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { ReactElement, useState } from 'react';
-import userEvent from '@testing-library/user-event';
+import { userEvent } from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import Modal from './Modal.js';
 
@@ -56,7 +56,8 @@ describe('Modal2', () => {
         <h1>Hello</h1>
       </ModalWrapper>,
     );
-    await userEvent.click(screen.getByRole('button', { name: /toggle modal/i }));
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: /toggle modal/i }));
     await waitFor(() =>
       expect(screen.getByText('Hello')).toBeVisible(),
     );
@@ -114,17 +115,18 @@ describe('Modal2', () => {
       </ModalWrapper>,
     );
 
-    await userEvent.click(screen.getByRole('button', { name: /toggle modal/i }));
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: /toggle modal/i }));
     await waitFor(() =>
       expect(screen.getByLabelText(/name/i)).toHaveFocus(),
     );
 
-    await userEvent.keyboard('[Escape]');
+    await user.keyboard('[Escape]');
     await waitFor(() =>
       expect(screen.queryByLabelText(/name/i)).not.toBeInTheDocument(),
     );
 
-    await userEvent.click(screen.getByRole('button', { name: /toggle modal/i }));
+    await user.click(screen.getByRole('button', { name: /toggle modal/i }));
     await waitFor(() =>
       expect(screen.getByLabelText(/name/i)).toHaveFocus(),
     );
@@ -154,7 +156,8 @@ describe('Modal2', () => {
       expect(screen.getByText('Hello')).toBeVisible(),
     );
 
-    await userEvent.keyboard('[Escape]');
+    const user = userEvent.setup();
+    await user.keyboard('[Escape]');
 
     expect(onCloseSpy).toHaveBeenCalledTimes(1);
     await waitFor(() =>
@@ -185,7 +188,8 @@ describe('Modal2', () => {
       expect(screen.getByRole('button', { name: /close/i })).toBeVisible(),
     );
 
-    await userEvent.click(screen.getByRole('button', { name: /close/i }));
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: /close/i }));
 
     expect(onCloseSpy).toHaveBeenCalledTimes(1);
     await waitFor(() =>
