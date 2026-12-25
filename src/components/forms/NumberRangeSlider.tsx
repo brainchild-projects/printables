@@ -1,11 +1,10 @@
-import { Slider } from '@mui/material';
 import classNames from 'classnames';
 import React, { useEffect, useRef } from 'react';
-import HtmlFieldChangeEvent from '../../lib/HtmlFieldChangeEvent.js';
 import Range from '../../lib/Range.js';
 import styleIt from '../styleIt.js';
 import SmallNumberField from './SmallNumberField.js';
 import Grid from '../uiElements/Grid.js';
+import Slider from '../uiElements/Slider.js';
 import Typography from '../uiElements/Typography.js';
 
 const { round } = Math;
@@ -92,7 +91,7 @@ interface NumberRangeSliderProps extends Range {
   'data-testid'?: string;
 }
 
-type ChangeHandler = (value: number | number[], event: HtmlFieldChangeEvent) => void;
+type ChangeHandler = (value: [number, number]) => void;
 type InputChangeCallback = (value: number) => Range;
 type InputChangeHandler = (value: number) => void;
 type InputChangeHandlerBuilder = (callback: InputChangeCallback) => InputChangeHandler;
@@ -127,7 +126,7 @@ function NumberRangeSlider(options: NumberRangeSliderProps): JSX.Element {
   const labelId = `${id}-label`;
   const ref = useRef<HTMLDivElement | null>(null);
   const changeHandler: ChangeHandler = (value) => {
-    const [rangeFrom, rangeTo] = value as number[];
+    const [rangeFrom, rangeTo] = value;
     const calcFrom = valueScale(rangeFrom);
     const calcTo = valueScale(rangeTo);
     if ((calcFrom !== from || calcTo !== to) && (calcFrom <= calcTo)) {
@@ -216,8 +215,7 @@ function NumberRangeSlider(options: NumberRangeSliderProps): JSX.Element {
         data-testid={options['data-testid']}
         marks={marks}
         scale={valueScale}
-        onChange={(event, value) => changeHandler(value, event as unknown as HtmlFieldChangeEvent)}
-        valueLabelDisplay="off"
+        onChange={(_event, value) => changeHandler(value)}
       />
     </div>
   );

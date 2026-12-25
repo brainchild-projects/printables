@@ -1,6 +1,5 @@
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import { createTheme, ThemeProvider, StyledEngineProvider, adaptV4Theme } from '@mui/material';
 import classNames from 'classnames';
 import BaseStyle from './BaseStyle.js';
 import PrintablesAppBar from './PrintablesAppBar.js';
@@ -14,15 +13,6 @@ const styles = styleIt(() => ({
   main: {
     backgroundSize: 'cover',
     padding: '76px 0 0',
-  },
-}));
-
-const theme = createTheme(adaptV4Theme({
-  palette: {
-    background: {
-      default: '#efedee',
-      paper: '#ffffff',
-    },
   },
 }));
 
@@ -42,21 +32,17 @@ function AppWrapper(): JSX.Element {
   return (
     <Router basename={basePath}>
       <ScrollToTop />
-      <StyledEngineProvider injectFirst>
-        <ThemeProvider theme={theme}>
-          <BaseStyle />
-          <PrintablesAppBar linkMap={linkMap} />
-          <main className={classNames(
-            classes.main,
-            'print-ignore',
-            'print-auto-max-width',
-            'AppWrapper',
-          )}
-          >
-            <Routes>{routes}</Routes>
-          </main>
-        </ThemeProvider>
-      </StyledEngineProvider>
+      <BaseStyle />
+      <PrintablesAppBar linkMap={linkMap} />
+      <main className={classNames(
+        classes.main,
+        'print-ignore',
+        'print-auto-max-width',
+        'AppWrapper',
+      )}
+      >
+        <Routes>{routes}</Routes>
+      </main>
     </Router>
   );
 }
