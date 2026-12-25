@@ -1,4 +1,4 @@
-import React from 'react';
+import { StrictMode} from 'react';
 import { render } from 'react-dom';
 import App from './components/App.js';
 import * as serviceWorkerRegistration from './serviceWorkerRegistration.js';
@@ -6,9 +6,9 @@ import reportWebVitals from './reportWebVitals.js';
 import './printing.css';
 
 render(
-  <React.StrictMode>
+  <StrictMode>
     <App />
-  </React.StrictMode>,
+  </StrictMode>,
   document.querySelector('#root'),
 );
 

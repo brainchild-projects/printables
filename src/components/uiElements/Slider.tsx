@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import React, { ChangeEvent, MouseEvent, useRef } from 'react';
+import { Fragment, ChangeEvent, MouseEvent, useRef } from 'react';
 import styleIt from '../styleIt.js';
 import theme from './theme.js';
 
@@ -248,7 +248,7 @@ function SliderMarks({
       {marks.map((mark) => {
         const markPercent = toPercent(mark.value, min, max);
         return (
-          <React.Fragment key={mark.value}>
+          <Fragment key={mark.value}>
             <span
               className={markClass}
               aria-hidden="true"
@@ -263,7 +263,7 @@ function SliderMarks({
                 {mark.label}
               </span>
             )}
-          </React.Fragment>
+          </Fragment>
         );
       })}
     </>

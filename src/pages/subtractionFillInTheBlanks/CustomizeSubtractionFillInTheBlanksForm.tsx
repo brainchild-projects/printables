@@ -1,4 +1,3 @@
-import React from 'react';
 import CustomizeForm from '../../components/forms/CustomizeForm.js';
 import SubtractionFillInTheBlanksData, {
   BlankPosition, blankPositions, ProblemGeneration, problemGenerationOptions,

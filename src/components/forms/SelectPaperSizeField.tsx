@@ -1,4 +1,3 @@
-import React from 'react';
 import arrayToOptions from './arrayToOptions.js';
 import SelectField from './SelectField.js';
 import { getPaperSizeFromName, paperSizeArray } from '../../lib/paperSizes.js';

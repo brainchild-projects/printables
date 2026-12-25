@@ -1,4 +1,3 @@
-import React from 'react';
 import MultiPaperPage, { Builder } from '../../components/MultiPaperPage.js';
 import AdditionSentence, {
   blankTypes, blankTypesAddends, generateAdditionSentences,

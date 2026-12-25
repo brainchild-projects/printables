@@ -1,4 +1,3 @@
-import React from 'react';
 import PrintableUI from '../../components/PrintableUI.js';
 import usePageState from '../usePageState.js';
 import CustomizeVerticalAdditionForm from './CustomizeVerticalAdditionForm.js';

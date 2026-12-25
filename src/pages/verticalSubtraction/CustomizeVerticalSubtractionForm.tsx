@@ -1,4 +1,3 @@
-import React from 'react';
 import CustomizeForm from '../../components/forms/CustomizeForm.js';
 import VerticalSubtractionData, { ProblemGeneration, problemGenerationOptions } from './VerticalSubtractionData.js';
 import SelectField from '../../components/forms/SelectField.js';

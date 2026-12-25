@@ -1,4 +1,3 @@
-import React from 'react';
 import classNames from 'classnames';
 import AdditionSentenceBasic, { AdditionBlankPosition } from '../../components/math/AdditionSentenceBasic.js';
 import ProblemListItem from '../../components/ProblemListItem.js';

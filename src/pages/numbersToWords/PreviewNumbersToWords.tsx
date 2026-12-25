@@ -1,4 +1,3 @@
-import React from 'react';
 import Blank from '../../components/Blank.js';
 import MultiPaperPage from '../../components/MultiPaperPage.js';
 import ProblemList from '../../components/ProblemList.js';

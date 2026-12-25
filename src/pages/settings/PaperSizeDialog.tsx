@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import ModalDialog from '../../components/ModalDialog.js';
 import TextField from '../../components/forms/TextField.js';
 import NumberField from '../../components/forms/NumberField.js';

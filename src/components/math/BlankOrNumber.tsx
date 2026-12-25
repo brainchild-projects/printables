@@ -1,4 +1,3 @@
-import React from 'react';
 import Blank from '../Blank.js';
 
 interface BlankOrNumberProps {

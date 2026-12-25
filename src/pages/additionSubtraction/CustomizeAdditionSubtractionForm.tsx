@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import CustomizeForm from '../../components/forms/CustomizeForm.js';
 import AdditionSubtractionData, { ProblemGeneration, problemGenerations } from './AdditionSubtractionData.js';
 import FieldSet from '../../components/forms/FieldSet.js';

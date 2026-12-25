@@ -1,4 +1,3 @@
-import React from 'react';
 import Stringable from '../../lib/Stringable.js';
 import asTitleized from '../../lib/titlelize.js';
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import SettingsForm from './SettingsForm.js';
 import MajorPageTitle from '../../elements/MajorPageTitle.js';
 import useSettings from '../useSettings.js';

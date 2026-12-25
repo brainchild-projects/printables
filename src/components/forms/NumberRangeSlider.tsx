@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import Range from '../../lib/Range.js';
 import styleIt from '../styleIt.js';
 import SmallNumberField from './SmallNumberField.js';

@@ -1,4 +1,3 @@
-import React from 'react';
 import classNames from 'classnames';
 import SubtractionSentenceBasic from '../../components/math/SubtractionSentenceBasic.js';
 import ProblemListItem from '../../components/ProblemListItem.js';

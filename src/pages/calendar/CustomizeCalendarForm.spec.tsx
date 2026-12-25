@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import CustomizeCalendarForm, { CustomizeCalendarFormProps } from './CustomizeCalendarForm.js';

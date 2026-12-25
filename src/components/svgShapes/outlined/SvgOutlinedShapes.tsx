@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import SvgWrap from '../SvgWrap.js';
 import './SvgOutlinedShapes.css';
 

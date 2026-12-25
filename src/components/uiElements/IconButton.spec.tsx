@@ -1,3 +1,4 @@
+import { FormEvent } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
@@ -20,7 +21,7 @@ describe('IconButton', () => {
   });
 
   test('does not submit an enclosing form when clicked', async () => {
-    const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
+    const onSubmit = vi.fn((e: FormEvent) => e.preventDefault());
     const onClick = vi.fn();
 
     render(

@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import classNames from 'classnames';
 import Stringable from '../lib/Stringable.js';
 import styleIt from './styleIt.js';

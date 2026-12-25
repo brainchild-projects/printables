@@ -1,4 +1,3 @@
-import React from 'react';
 import PlaceValuesData from './PlaceValuesData.js';
 import PlaceValuesProblem from './PlaceValuesProblem.js';
 import Blank, { BlankProps } from '../../components/Blank.js';

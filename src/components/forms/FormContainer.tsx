@@ -1,6 +1,6 @@
 import Collapse from '../uiElements/Collapse.js';
 import Alert from '../uiElements/Alert.js';
-import React, { FormEvent, ReactNode } from 'react';
+import { FormEvent, ReactNode } from 'react';
 import styleIt from '../styleIt.js';
 
 const styles = styleIt(() => ({

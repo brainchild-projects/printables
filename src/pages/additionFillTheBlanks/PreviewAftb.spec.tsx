@@ -1,4 +1,3 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import PreviewAftb from './PreviewAftb.js';
 import AftbData from './AftbData.js';

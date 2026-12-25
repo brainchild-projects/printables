@@ -1,6 +1,6 @@
+import { ReactNode } from 'react';
 import Button from '../uiElements/Button.js';
 import classNames from 'classnames';
-import React from 'react';
 import styleIt from '../styleIt.js';
 
 const styles = styleIt(() => ({
@@ -14,7 +14,7 @@ interface SubmitButtonProps {
   disabled?: boolean;
   value: string;
   name: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
   id?: string | undefined;
 }
 

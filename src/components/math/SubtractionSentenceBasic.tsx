@@ -1,4 +1,3 @@
-import React from 'react';
 import Subtraction from '../../lib/math/Subtraction.js';
 import BlankOrNumber from './BlankOrNumber.js';
 

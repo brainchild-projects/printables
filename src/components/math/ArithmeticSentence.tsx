@@ -1,4 +1,3 @@
-import React from 'react';
 import { MathJaxContext, MathJax } from 'better-react-mathjax';
 
 interface SimpleArithmeticProps {

@@ -1,4 +1,3 @@
-import React from 'react';
 import classNames from 'classnames';
 import ProblemListItem from '../../components/ProblemListItem.js';
 import Addition from '../../lib/math/Addition.js';

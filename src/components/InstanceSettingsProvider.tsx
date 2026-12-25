@@ -1,4 +1,4 @@
-import React, {
+import {
   createContext, ReactNode, useContext, useMemo, useState,
 } from 'react';
 import LocalStore from '../lib/LocalStore.js';

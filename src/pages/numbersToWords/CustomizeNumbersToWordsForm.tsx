@@ -1,4 +1,3 @@
-import React from 'react';
 import arrayToOptions from '../../components/forms/arrayToOptions.js';
 import CustomizeForm from '../../components/forms/CustomizeForm.js';
 import NumberField from '../../components/forms/NumberField.js';

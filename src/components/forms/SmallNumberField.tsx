@@ -1,4 +1,4 @@
-import React, { useState, ChangeEvent } from 'react';
+import { useState, ChangeEvent } from 'react';
 import './SmallNumberField.css';
 import generateId from '../../lib/generateId.js';
 import titleize from '../../lib/titlelize.js';

@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import React from 'react';
 import FontLoad from '../../components/FontLoad.js';
 import MultiPaperPage from '../../components/MultiPaperPage.js';
 import ProblemList from '../../components/ProblemList.js';

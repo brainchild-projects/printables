@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import React, { CSSProperties, ReactNode } from 'react';
+import { CSSProperties, ReactNode } from 'react';
 import { Props, PropsCallback } from './MultiPaperPage.js';
 import styleIt from './styleIt.js';
 

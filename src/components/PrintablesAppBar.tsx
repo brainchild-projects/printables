@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Code, Menu } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import classNames from 'classnames';

@@ -1,4 +1,4 @@
-import React from 'react';
+import { ReactNode } from 'react';
 import generateId from '../../lib/generateId.js';
 import HtmlFieldChangeEvent from '../../lib/HtmlFieldChangeEvent.js';
 import titleize from '../../lib/titlelize.js';
@@ -11,7 +11,7 @@ interface SelectFieldProps<T extends string> {
   label?: string;
   onChange: (value: T, event: HtmlFieldChangeEvent) => void;
   value: unknown;
-  children?: React.ReactNode;
+  children?: ReactNode;
   'data-testid'?: string;
 }
 

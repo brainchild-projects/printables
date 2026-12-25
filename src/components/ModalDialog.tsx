@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import Button from './uiElements/Button.js';
 import Modal from './uiElements/Modal.js';
 import DialogTitle from './uiElements/DialogTitle.js';

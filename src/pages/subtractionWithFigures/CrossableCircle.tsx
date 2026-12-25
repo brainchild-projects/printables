@@ -1,4 +1,3 @@
-import React from 'react';
 import SvgWrap from '../../components/svgShapes/SvgWrap.js';
 
 interface CrossableCircleProps {

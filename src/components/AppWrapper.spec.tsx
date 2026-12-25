@@ -1,4 +1,4 @@
-import React from 'react';
+import { Suspense } from 'react';
 import { vi } from 'vitest';
 import {
   render, screen, within, waitFor,
@@ -18,9 +18,9 @@ describe('App', () => {
 
   it('should show site name', async () => {
     render(
-      <React.Suspense fallback="loading app">
+      <Suspense fallback="loading app">
         <AppWrapper />
-      </React.Suspense>,
+      </Suspense>,
     );
     await waitFor(
       () => {

@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import React, { ComponentPropsWithRef, ReactNode } from 'react';
+import { ComponentPropsWithRef, ReactNode } from 'react';
 import styleIt from '../styleIt.js';
 import AnyTag from './AnyTag.js';
 

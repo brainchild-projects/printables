@@ -1,4 +1,3 @@
-import React from 'react';
 import CustomizeForm from '../../components/forms/CustomizeForm.js';
 import SkipCountingData from './SkipCountingData.js';
 import NumberField from '../../components/forms/NumberField.js';

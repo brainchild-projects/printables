@@ -1,5 +1,5 @@
-import React, {
-  ReactNode, ElementType, createElement, useRef, useMemo,
+import {
+  ReactElement, ReactNode, ElementType, createElement, useRef, useMemo,
 } from 'react';
 import PaperPage, { classAndKey, NodeWithClassName } from './PaperPage.js';
 import WorksheetFooter from './printElements/WorksheetFooter.js';
@@ -44,8 +44,8 @@ interface WrapperBuilderArgs<T> extends WrapperBuilder<T> {
 
 const passThrough = (props: Props) => props;
 interface MultiPaperPageProps<T> extends WrapperBuilder<T> {
-  header?: React.ReactElement<typeof WorksheetHeader> | null;
-  footer?: React.ReactElement<typeof WorksheetFooter> | null;
+  header?: ReactElement<typeof WorksheetHeader> | null;
+  footer?: ReactElement<typeof WorksheetFooter> | null;
 }
 
 function itemClasser<T>(builder: Builder<T>): Builder<T> {

@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import React, { ComponentPropsWithRef } from 'react';
+import { ComponentPropsWithRef } from 'react';
 import styleIt, { StyleRecords } from '../styleIt.js';
 import AnyTag from './AnyTag.js';
 import objectFromObject from '../../lib/objectFromObject.js';

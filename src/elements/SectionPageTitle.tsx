@@ -1,4 +1,4 @@
-import React, { ElementType, ReactNode } from 'react';
+import { ElementType, ReactNode } from 'react';
 import styleIt from '../components/styleIt.js';
 import Grid from '../components/uiElements/Grid.js';
 import Typography, { Variant } from '../components/uiElements/Typography.js';

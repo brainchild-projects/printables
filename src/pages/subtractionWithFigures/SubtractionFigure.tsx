@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import React from 'react';
 import styleIt from '../../components/styleIt.js';
 import Subtraction from '../../lib/math/Subtraction.js';
 import CrossableCircle from './CrossableCircle.js';

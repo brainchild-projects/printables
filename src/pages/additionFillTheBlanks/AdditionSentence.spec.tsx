@@ -1,4 +1,3 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import AdditionSentence from './AdditionSentence.js';
 import Addition from '../../lib/math/Addition.js';

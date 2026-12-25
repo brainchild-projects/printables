@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import { CircleAlert, CircleCheck, Info, TriangleAlert, LucideIcon } from 'lucide-react';
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import styleIt from '../styleIt.js';
 import theme from './theme.js';
 

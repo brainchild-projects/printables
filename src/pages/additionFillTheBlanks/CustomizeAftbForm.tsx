@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import CustomizeForm from '../../components/forms/CustomizeForm.js';
 import AftbData, { BlankPositionStrategy, ProblemGeneration, problemGenerations } from './AftbData.js';
 import FieldSet from '../../components/forms/FieldSet.js';

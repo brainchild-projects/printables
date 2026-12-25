@@ -1,4 +1,4 @@
-import React, { ChangeEvent } from 'react';
+import { ChangeEvent } from 'react';
 import generateId from '../../lib/generateId.js';
 import titleize from '../../lib/titlelize.js';
 import FormControlLabel from '../uiElements/FormControlLabel.js';

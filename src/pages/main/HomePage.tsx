@@ -1,4 +1,3 @@
-import React from 'react';
 import Hero from '../../components/Hero.js';
 import Footer from './Footer.js';
 import LinkRouter from '../../elements/LinkRouter.js';

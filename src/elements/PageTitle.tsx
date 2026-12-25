@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import styleIt from '../components/styleIt.js';
 import Typography from '../components/uiElements/Typography.js';
 

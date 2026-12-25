@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import CustomizeCalendarForm from './CustomizeCalendarForm.js';
 import CalendarData from './CalendarData.js';
 import PreviewCalendar from './PreviewCalendar.js';

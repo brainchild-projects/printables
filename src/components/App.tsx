@@ -1,4 +1,4 @@
-import React, { JSX, lazy, Suspense } from 'react';
+import { JSX, lazy, Suspense } from 'react';
 
 const AppWrapper = lazy(() => import('./AppWrapper.js'));
 

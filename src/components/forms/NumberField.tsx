@@ -1,4 +1,4 @@
-import React, { ChangeEvent, useState } from 'react';
+import { ChangeEvent, useState } from 'react';
 import generateId from '../../lib/generateId.js';
 import parseEventValueAsFloat from '../../lib/parseEventValueAsFloat.js';
 import parseEventValueAsInt from '../../lib/parseEventValueAsInt.js';

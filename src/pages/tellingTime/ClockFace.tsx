@@ -1,5 +1,3 @@
-import React from 'react';
-
 interface ClockFaceProps {
   hour: number;
   minute: number;

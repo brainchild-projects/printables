@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import React from 'react';
 import styleIt from '../../components/styleIt.js';
 
 const styles = styleIt(() => ({

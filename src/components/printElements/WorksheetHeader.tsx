@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import styleIt from '../styleIt.js';
 
 const headerStyles = styleIt(() => ({

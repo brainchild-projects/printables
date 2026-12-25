@@ -1,4 +1,4 @@
-import React, { ReactNode, cloneElement, isValidElement } from 'react';
+import { CSSProperties, ReactNode, ReactElement, cloneElement, isValidElement } from 'react';
 import classNames from 'classnames';
 import { usePaperOptions } from './PaperOptionsProvider.js';
 import styleIt from './styleIt.js';
@@ -63,11 +63,11 @@ interface PaperPageProps {
   unlimitedHeight?: boolean;
 }
 
-export type NodeWithClassName = React.ReactElement<{ className: string }>;
+export type NodeWithClassName = ReactElement<{ className: string }>;
 
 function isNodeWithClassName(node: unknown): node is NodeWithClassName {
   if (isValidElement(node)) {
-    return 'className' in (node as React.ReactElement).props;
+    return 'className' in (node as ReactElement).props;
   }
 
   return false;
@@ -105,7 +105,7 @@ function PaperPage({
   const paperStyle = {
     width: paperSize.orientationWidth(orientation),
     transform: scale !== 1 ? `scale(${scale})` : undefined,
-  } as React.CSSProperties;
+  } as CSSProperties;
   if (!unlimitedHeight) {
     paperStyle.aspectRatio = paperSize.aspectRatioStr(orientation);
   }

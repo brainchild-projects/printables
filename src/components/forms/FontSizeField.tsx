@@ -1,4 +1,3 @@
-import React from 'react';
 import HtmlFieldChangeEvent from '../../lib/HtmlFieldChangeEvent.js';
 import SelectField from './SelectField.js';
 

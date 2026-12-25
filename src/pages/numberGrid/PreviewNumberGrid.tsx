@@ -1,4 +1,3 @@
-import React from 'react';
 import PaperPage from '../../components/PaperPage.js';
 import NumberGridData from './NumberGridData.js';
 import WorksheetHeader from '../../components/printElements/WorksheetHeader.js';

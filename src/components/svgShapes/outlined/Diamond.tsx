@@ -1,4 +1,3 @@
-import React from 'react';
 import SvgOutlinedShapes from './SvgOutlinedShapes.js';
 
 interface DiamondProps {

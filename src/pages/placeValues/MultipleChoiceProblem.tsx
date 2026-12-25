@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import styleIt from '../../components/styleIt.js';
 import formatNumber from '../../lib/formatNumber.js';
 import uniqueElements from '../../lib/uniqueElements.js';
