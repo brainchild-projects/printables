@@ -5,7 +5,6 @@ import globals from 'globals';
 
 import cypress from 'eslint-plugin-cypress';
 import promiseModule from 'eslint-plugin-promise';
-import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
 import react from '@eslint-react/eslint-plugin';
 import sonarjs from 'eslint-plugin-sonarjs';
 import stylistic from '@stylistic/eslint-plugin';
@@ -50,9 +49,6 @@ const config = defineConfig([
 
     rules: {
       ...bestPractices,
-      // "eslint-comments/disable-enable-pair": ["error", {
-      //     allowWholeFile: true,
-      // }],
 
       'no-console': 'error',
       'no-underscore-dangle': 'error',
@@ -104,12 +100,6 @@ const config = defineConfig([
 
     plugins: {
       '@typescript-eslint': tseslint,
-    },
-
-    settings: {
-      'import/resolver': {
-        typescript: createTypeScriptImportResolver(),
-      },
     },
 
     languageOptions: {
