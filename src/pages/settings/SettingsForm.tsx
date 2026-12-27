@@ -8,7 +8,7 @@ import SectionPageTitle from '../../elements/SectionPageTitle.js';
 import PaperSizeDialog from './PaperSizeDialog.js';
 import PaperSize from '../../lib/PaperSize.js';
 import PaperSizeList from './PaperSizeList.js';
-import { paperSizeArray } from '../../lib/paperSizes.js';
+import { paperSizeArray, US_LETTER } from '../../lib/paperSizes.js';
 
 interface SettingsFormProps {
   onChange: (data: SettingsData) => void;
@@ -52,7 +52,8 @@ function SettingsForm({
 
   const savePaperSize = (saved: PaperSize) => {
     const customPaperSizes = editOrAdd(saved, editingSize, data.customPaperSizes);
-    onChange({ ...data, customPaperSizes });
+    const defaultPaperSize = editingSize === data.defaultPaperSize ? saved : data.defaultPaperSize;
+    onChange({ ...data, customPaperSizes, defaultPaperSize });
 
     if (editingSize) {
       setEditingSize(null);
@@ -62,7 +63,8 @@ function SettingsForm({
 
   const onDeletePaperSize = (toDelete: PaperSize) => {
     const customPaperSizes = deleteFromSizes(toDelete, data.customPaperSizes);
-    onChange({ ...data, customPaperSizes });
+    const defaultPaperSize = toDelete === data.defaultPaperSize ? US_LETTER : data.defaultPaperSize;
+    onChange({ ...data, customPaperSizes, defaultPaperSize });
   };
 
   return (
