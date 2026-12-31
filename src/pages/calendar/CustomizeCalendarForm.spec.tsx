@@ -1,4 +1,4 @@
-import { useState, JSX } from 'react';
+import { useState, JSX, act } from 'react';
 import { vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import CustomizeCalendarForm, { CustomizeCalendarFormProps } from './CustomizeCalendarForm.js';
@@ -74,8 +74,12 @@ describe('CustomizeCalendarForm', () => {
 
     describe('when the values are changed', () => {
       beforeEach(async () => {
-        await manualSelect(screen.getByLabelText('Year'), '2031');
-        await manualSelect(screen.getByLabelText('Month'), 'February');
+        await act(async () => {
+          await manualSelect(screen.getByLabelText('Year'), '2031');
+        });
+        await act(async () => {
+          await manualSelect(screen.getByLabelText('Month'), 'February');
+        });
       });
 
       it('sends calendar data to onChange callback', () => {

@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { vi } from 'vitest';
 import {
   render, screen, within, waitFor,
+  act,
 } from '@testing-library/react';
 import AppWrapper from './AppWrapper.js';
 
@@ -17,11 +18,13 @@ describe('App', () => {
   });
 
   it('should show site name', async () => {
-    render(
-      <Suspense fallback="loading app">
-        <AppWrapper />
-      </Suspense>,
-    );
+    act(() => {
+      render(
+        <Suspense fallback="loading app">
+          <AppWrapper />
+        </Suspense>,
+      );
+    });
     await waitFor(
       () => {
         const header = within(screen.getByRole('banner'));

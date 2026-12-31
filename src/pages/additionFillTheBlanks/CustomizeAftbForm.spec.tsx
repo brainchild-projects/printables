@@ -1,4 +1,4 @@
-import { useState, JSX } from 'react';
+import { useState, JSX, act } from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { vi } from 'vitest';
 import CustomizeAftbForm, { CustomizeAftbFormProps } from './CustomizeAftbForm.js';
@@ -127,7 +127,9 @@ describe('CustomizeAftbForm', () => {
   describe('when the problem generation is set to custom addends', () => {
     beforeEach(async () => {
       const field = screen.getByLabelText(/problem generation/i);
-      await manualSelect(field as HTMLSelectElement, 'Custom Addends');
+      await act(async () => {
+        await manualSelect(field as HTMLSelectElement, 'Custom Addends');
+      });
     });
 
     it('hides number range slider', () => {
