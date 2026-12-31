@@ -40,6 +40,7 @@ describe('TextField', () => {
         size="small"
         margin="dense"
         value={5}
+        onChange={() => {}}
         inputProps={{
           min: 0,
           max: 100,
@@ -66,6 +67,7 @@ describe('TextField', () => {
         label="Count"
         type="number"
         value={Number.NaN}
+        onChange={() => {}}
       />,
     );
 
