@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, JSX } from 'react';
 import Button from '../uiElements/Button.js';
 import classNames from 'classnames';
 import styleIt from '../styleIt.js';
@@ -38,12 +38,5 @@ function SubmitButton({
     </Button>
   );
 }
-
-SubmitButton.defaultProps = {
-  className: undefined,
-  disabled: false,
-  children: undefined,
-  id: undefined,
-};
 
 export default SubmitButton;

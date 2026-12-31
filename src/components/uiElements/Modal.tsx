@@ -1,4 +1,4 @@
-import { ReactNode, useCallback, useMemo } from 'react';
+import { ReactNode, useCallback, useMemo, JSX } from 'react';
 import styleIt from '../styleIt.js';
 import ReactModal from 'react-modal';
 import classNames from 'classnames';

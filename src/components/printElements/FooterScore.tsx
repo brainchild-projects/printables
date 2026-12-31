@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import styleIt from '../styleIt.js';
 import FooterProps from './FooterProps.js';
 

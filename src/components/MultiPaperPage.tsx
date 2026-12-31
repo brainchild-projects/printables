@@ -1,6 +1,4 @@
-import {
-  ReactElement, ReactNode, ElementType, createElement, useRef, useMemo,
-} from 'react';
+import { ReactElement, ReactNode, ElementType, createElement, useRef, useMemo, JSX, } from 'react';
 import PaperPage, { classAndKey, NodeWithClassName } from './PaperPage.js';
 import WorksheetFooter from './printElements/WorksheetFooter.js';
 import WorksheetHeader from './printElements/WorksheetHeader.js';
@@ -157,7 +155,7 @@ function gatherPages<T>({
 
 function MultiPaperPage<T>({
   header = null, footer = null,
-  wrapper, wrapperProps = {}, data, renderItems: builder,
+  wrapper = null, wrapperProps = {}, data, renderItems: builder,
   wrapperPropsCallback = passThrough,
 }: MultiPaperPageProps<T>): JSX.Element {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
@@ -233,13 +231,5 @@ function MultiPaperPage<T>({
     </div>
   );
 }
-
-MultiPaperPage.defaultProps = {
-  header: null,
-  footer: null,
-  wrapper: null,
-  wrapperProps: {},
-  wrapperPropsCallback: passThrough,
-};
 
 export default MultiPaperPage;

@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import MultiPaperPage from '../../components/MultiPaperPage.js';
 import PageTitle from '../../elements/PageTitle.js';
 import ProblemList from '../../components/ProblemList.js';

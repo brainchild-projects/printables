@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import classNames from 'classnames';
 import SubtractionSentenceBasic from '../../components/math/SubtractionSentenceBasic.js';
 import ProblemListItem from '../../components/ProblemListItem.js';
@@ -18,12 +19,11 @@ function labelForType(showAnswer: boolean): string {
   return `Subtraction With Figures ${showAnswer ? 'Answer' : 'Problem'}`;
 }
 
-
 function SubtractionSentence({
   subtraction,
   blank = 'difference',
   showAnswer = false,
-  prefix,
+  prefix = '',
   fontSize = 20,
   className = '',
 }: SubtractionSentenceProps): JSX.Element {
@@ -42,12 +42,5 @@ function SubtractionSentence({
     </ProblemListItem>
   );
 }
-
-SubtractionSentence.defaultProps = {
-  blank: 'difference',
-  prefix: '',
-  fontSize: 20,
-  className: '',
-};
 
 export default SubtractionSentence;

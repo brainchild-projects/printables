@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import Subtraction from '../../lib/math/Subtraction.js';
 import BlankOrNumber from './BlankOrNumber.js';
 
@@ -41,10 +42,5 @@ function SubtractionSentenceBasic({
     </>
   );
 }
-
-SubtractionSentenceBasic.defaultProps = {
-  showAnswer: false,
-  blank: undefined,
-};
 
 export default SubtractionSentenceBasic;

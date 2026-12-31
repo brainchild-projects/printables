@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, JSX } from 'react';
 import SimpleArithmetic from '../../components/math/ArithmeticSentence.js';
 import Circle from '../../components/svgShapes/outlined/Circle.js';
 import Diamond from '../../components/svgShapes/outlined/Diamond.js';

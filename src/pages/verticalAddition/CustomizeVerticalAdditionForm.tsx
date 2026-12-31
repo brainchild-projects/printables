@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import CustomizeForm from '../../components/forms/CustomizeForm.js';
 import VerticalAdditionData, { ProblemGeneration, problemGenerationOptions } from './VerticalAdditionData.js';
 import NumberField from '../../components/forms/NumberField.js';

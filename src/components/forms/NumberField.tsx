@@ -1,4 +1,4 @@
-import { ChangeEvent, useState } from 'react';
+import { ChangeEvent, useState, JSX } from 'react';
 import generateId from '../../lib/generateId.js';
 import parseEventValueAsFloat from '../../lib/parseEventValueAsFloat.js';
 import parseEventValueAsInt from '../../lib/parseEventValueAsInt.js';
@@ -20,7 +20,7 @@ interface NumberFieldProps {
 }
 
 function NumberField({
-  id, name, label, onChange, value, min, max, step, integer, spaced = false,
+  id, name, label, onChange, value, min, max, step, integer = false, spaced = false,
 }: NumberFieldProps): JSX.Element {
   const theId = id ?? generateId('input-number', name);
   const theLabel = label ?? titleize(name);
@@ -60,15 +60,5 @@ function NumberField({
     </FieldSet>
   );
 }
-
-NumberField.defaultProps = {
-  min: null,
-  max: null,
-  step: null,
-  id: null,
-  label: null,
-  integer: false,
-  spaced: false,
-};
 
 export default NumberField;

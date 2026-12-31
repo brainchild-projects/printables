@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import SvgOutlinedShapes from './SvgOutlinedShapes.js';
 
 interface PentagonProps {

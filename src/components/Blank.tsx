@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, isValidElement } from 'react';
 import classNames from 'classnames';
 import Stringable from '../lib/Stringable.js';
 import styleIt from './styleIt.js';
@@ -55,6 +55,18 @@ const underlines = (answer: AnswerType): string => {
   return '_';
 };
 
+function isStringable(value: unknown): value is Stringable {
+  return value !== null
+    && typeof value === 'object'
+    && !isValidElement(value)
+    && !Array.isArray(value)
+    && 'toString' in value;
+}
+
+function renderAnswer(answer: AnswerType): ReactNode {
+  return isStringable(answer) ? answer.toString() : answer;
+}
+
 function Blank({
   answer, showAnswer, width, lineWidth, blankWidth,
 }: BlankProps) {
@@ -74,7 +86,7 @@ function Blank({
     >
       {
         showAnswer
-          ? answer
+          ? renderAnswer(answer)
           : (
             <span className="underline">
               {underlines(answer)}
@@ -84,11 +96,5 @@ function Blank({
     </span>
   );
 }
-
-Blank.defaultProps = {
-  width: 'short',
-  lineWidth: undefined,
-  blankWidth: undefined,
-};
 
 export default Blank;

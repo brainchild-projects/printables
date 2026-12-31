@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ComponentPropsWithRef, ReactNode } from 'react';
+import { ComponentPropsWithRef, ReactNode, JSX } from 'react';
 import { X } from 'lucide-react';
 import styleIt from '../styleIt.js';
 import AnyTag from './AnyTag.js';
@@ -58,12 +58,6 @@ function DialogTitle<Tag extends AnyTag>({
     </Component>
   );
 }
-
-DialogTitle.defaultProps = {
-  className: undefined,
-  children: undefined,
-  onClose: undefined,
-};
 
 export default DialogTitle;
 

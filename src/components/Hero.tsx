@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import styleIt from './styleIt.js';
 import Container from './uiElements/Container.js';
 import Typography from './uiElements/Typography.js';

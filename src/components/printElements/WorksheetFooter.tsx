@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import { usePaperOptions } from '../PaperOptionsProvider.js';
 import FooterProps from './FooterProps.js';
 import footers from './Footers.js';

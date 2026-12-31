@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import { MathJaxContext, MathJax } from 'better-react-mathjax';
 
 interface SimpleArithmeticProps {
@@ -20,9 +21,5 @@ function SimpleArithmetic({ latex, block = false }: SimpleArithmeticProps): JSX.
     </MathJaxContext>
   );
 }
-
-SimpleArithmetic.defaultProps = {
-  block: false,
-};
 
 export default SimpleArithmetic;

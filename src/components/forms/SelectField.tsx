@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, JSX } from 'react';
 import generateId from '../../lib/generateId.js';
 import HtmlFieldChangeEvent from '../../lib/HtmlFieldChangeEvent.js';
 import titleize from '../../lib/titlelize.js';
@@ -44,12 +44,5 @@ function SelectField<T extends string>(props: SelectFieldProps<T>): JSX.Element 
     </FieldSet>
   );
 }
-
-SelectField.defaultProps = {
-  children: null,
-  id: null,
-  label: null,
-  'data-testid': undefined,
-};
 
 export default SelectField;

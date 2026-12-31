@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import PrintableUI from '../../components/PrintableUI.js';
 import usePageState from '../usePageState.js';
 import CustomizeNumberGridForm from './CustomizeNumberGridForm.js';

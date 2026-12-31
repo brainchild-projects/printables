@@ -1,11 +1,15 @@
-import { StrictMode} from 'react';
-import { render } from 'react-dom';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 import App from './components/App.js';
 import './printing.css';
 
-render(
+const rootElement = document.querySelector('#root');
+if (rootElement === null) {
+  throw new Error('Could not find #root element');
+}
+
+createRoot(rootElement).render(
   <StrictMode>
     <App />
   </StrictMode>,
-  document.querySelector('#root'),
 );

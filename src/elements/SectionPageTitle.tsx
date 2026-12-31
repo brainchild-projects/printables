@@ -1,4 +1,4 @@
-import { ElementType, ReactNode } from 'react';
+import { ElementType, ReactNode, JSX } from 'react';
 import styleIt from '../components/styleIt.js';
 import Grid from '../components/uiElements/Grid.js';
 import Typography, { Variant } from '../components/uiElements/Typography.js';
@@ -59,10 +59,5 @@ function SectionPageTitle({ children, level = 1, endAction }: SectionPageTitlePr
     </Typography>
   );
 }
-
-SectionPageTitle.defaultProps = {
-  level: 1,
-  endAction: undefined,
-};
 
 export default SectionPageTitle;

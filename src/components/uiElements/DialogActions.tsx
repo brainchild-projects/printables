@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ComponentPropsWithRef } from 'react';
+import { ComponentPropsWithRef, JSX } from 'react';
 import styleIt from '../styleIt.js';
 import AnyTag from './AnyTag.js';
 
@@ -38,10 +38,5 @@ function DialogActions<Tag extends AnyTag>({
   );
 }
 
-DialogActions.defaultProps = {
-  className: undefined,
-};
-
 export default DialogActions;
-
 

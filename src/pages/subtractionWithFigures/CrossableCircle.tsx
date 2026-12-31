@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import SvgWrap from '../../components/svgShapes/SvgWrap.js';
 
 interface CrossableCircleProps {
@@ -51,11 +52,5 @@ function CrossableCircle({
     </SvgWrap>
   );
 }
-
-CrossableCircle.defaultProps = {
-  width: 20,
-  crossed: false,
-  crossColor: '#333',
-};
 
 export default CrossableCircle;

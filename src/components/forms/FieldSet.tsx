@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, JSX } from 'react';
 import styleIt from '../styleIt.js';
 import FormControl from '../uiElements/FormControl.js';
 import InputLabel from '../uiElements/InputLabel.js';
@@ -39,11 +39,5 @@ function FieldSet({
     </FormControl>
   );
 }
-
-FieldSet.defaultProps = {
-  label: null,
-  id: null,
-  spaced: false,
-};
 
 export default FieldSet;

@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ComponentPropsWithRef } from 'react';
+import { ComponentPropsWithRef, JSX } from 'react';
 import styleIt from '../styleIt.js';
 import AnyTag from './AnyTag.js';
 import theme from './theme.js';
@@ -42,7 +42,7 @@ function Divider<Tag extends AnyTag>({
   component: Component = DEFAULT_TAG,
   className,
   variant,
-  dark,
+  dark = false,
   ...other
 }: DividerProps<Tag>): JSX.Element {
   const classes = styles();
@@ -62,12 +62,6 @@ function Divider<Tag extends AnyTag>({
     />
   );
 }
-
-Divider.defaultProps = {
-  className: undefined,
-  variant: undefined,
-  dark: false,
-};
 
 export default Divider;
 

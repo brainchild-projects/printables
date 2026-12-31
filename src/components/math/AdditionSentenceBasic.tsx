@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import Addition from '../../lib/math/Addition.js';
 import BlankOrNumber from './BlankOrNumber.js';
 
@@ -38,10 +39,5 @@ function AdditionSentenceBasic({
     </>
   );
 }
-
-AdditionSentenceBasic.defaultProps = {
-  showAnswer: false,
-  blank: undefined,
-};
 
 export default AdditionSentenceBasic;

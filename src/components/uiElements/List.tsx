@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ComponentPropsWithRef } from 'react';
+import { ComponentPropsWithRef, JSX } from 'react';
 import styleIt from '../styleIt.js';
 import AnyTag from './AnyTag.js';
 
@@ -30,10 +30,6 @@ function List<Tag extends AnyTag>(
     />
   );
 }
-
-List.defaultProps = {
-  className: undefined,
-};
 
 export default List;
 

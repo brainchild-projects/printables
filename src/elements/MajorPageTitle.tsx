@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, JSX } from 'react';
 import styleIt from '../components/styleIt.js';
 import PageTitle from './PageTitle.js';
 

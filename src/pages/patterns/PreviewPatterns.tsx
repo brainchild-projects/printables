@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import classNames from 'classnames';
 import FontLoad from '../../components/FontLoad.js';
 import MultiPaperPage from '../../components/MultiPaperPage.js';

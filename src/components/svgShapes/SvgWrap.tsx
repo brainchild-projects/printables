@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, JSX } from 'react';
 
 interface SvgWrapProps {
   width: number | string;
@@ -22,10 +22,5 @@ function SvgWrap({
     </svg>
   );
 }
-
-SvgWrap.defaultProps = {
-  vbWidth: 100,
-  vbHeight: 100,
-};
 
 export default SvgWrap;

@@ -1,4 +1,4 @@
-import { useState, ChangeEvent } from 'react';
+import { useState, ChangeEvent, JSX } from 'react';
 import './SmallNumberField.css';
 import generateId from '../../lib/generateId.js';
 import titleize from '../../lib/titlelize.js';
@@ -62,12 +62,5 @@ function SmallNumberField({
     </FormControl>
   );
 }
-
-SmallNumberField.defaultProps = {
-  min: 0,
-  max: undefined,
-  id: undefined,
-  label: undefined,
-};
 
 export default SmallNumberField;

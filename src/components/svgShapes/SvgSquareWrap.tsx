@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, JSX } from 'react';
 import SvgWrap from './SvgWrap.js';
 
 interface SvgSquareWrapProps {
@@ -8,7 +8,7 @@ interface SvgSquareWrapProps {
 }
 
 function SvgSquareWrap({
-  width, vbWidth, children,
+  width, vbWidth = 100, children,
 }: SvgSquareWrapProps): JSX.Element {
   return (
     <SvgWrap
@@ -21,9 +21,5 @@ function SvgSquareWrap({
     </SvgWrap>
   );
 }
-
-SvgSquareWrap.defaultProps = {
-  vbWidth: 100,
-};
 
 export default SvgSquareWrap;

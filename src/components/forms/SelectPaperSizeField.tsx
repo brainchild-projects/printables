@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import arrayToOptions from './arrayToOptions.js';
 import SelectField from './SelectField.js';
 import { getPaperSizeFromName, paperSizeArray } from '../../lib/paperSizes.js';
@@ -38,12 +39,5 @@ function SelectPaperSizeField({
     </SelectField>
   );
 }
-
-SelectPaperSizeField.defaultProps = {
-  name: 'paperSize',
-  label: undefined,
-  id: undefined,
-  paperSizes: undefined,
-};
 
 export default SelectPaperSizeField;

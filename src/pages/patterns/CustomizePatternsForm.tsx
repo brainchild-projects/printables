@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import CustomizeForm from '../../components/forms/CustomizeForm.js';
 import NumberField from '../../components/forms/NumberField.js';
 import SelectField from '../../components/forms/SelectField.js';

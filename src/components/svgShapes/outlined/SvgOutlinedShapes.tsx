@@ -24,8 +24,4 @@ function SvgOutlinedShapes({ width = 40, children, title }: SvgOutlinedShapesPro
   );
 }
 
-SvgOutlinedShapes.defaultProps = {
-  width: 40,
-};
-
 export default SvgOutlinedShapes;

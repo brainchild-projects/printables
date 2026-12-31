@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, JSX } from 'react';
 import classNames from 'classnames';
 import PaperPreview from './PaperPreview.js';
 import PaperOptionsProvider from './PaperOptionsProvider.js';
@@ -87,9 +87,5 @@ function PrintableUI({
     </InstanceOptionsProvider>
   );
 }
-
-PrintableUI.defaultProps = {
-  defaultOrientation: undefined,
-};
 
 export default PrintableUI;

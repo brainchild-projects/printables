@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import CustomizeForm from '../../components/forms/CustomizeForm.js';
 import SubtractionWithFiguresData, { ProblemGeneration, problemGenerationOptions } from './SubtractionWithFiguresData.js';
 import NumberField from '../../components/forms/NumberField.js';

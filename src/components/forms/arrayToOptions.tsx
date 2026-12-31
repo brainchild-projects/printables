@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import Stringable from '../../lib/Stringable.js';
 import asTitleized from '../../lib/titlelize.js';
 
@@ -14,7 +15,7 @@ function arrayToOptions(
         key={valStr}
         value={valStr}
       >
-        {titleize ? asTitleized(valStr) : val}
+        {titleize ? asTitleized(valStr) : valStr}
       </option>
     );
   });

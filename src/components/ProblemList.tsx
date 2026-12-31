@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { CSSProperties, ReactNode } from 'react';
+import { CSSProperties, ReactNode, JSX } from 'react';
 import { Props, PropsCallback } from './MultiPaperPage.js';
 import styleIt from './styleIt.js';
 
@@ -36,7 +36,7 @@ function isAnIntGreaterThan1(n: unknown): boolean {
 }
 
 function ProblemList({
-  children, className, columns, columnGap, style, label,
+  children, className, columns, columnGap = 2, style, label,
 }: ProblemListProps): JSX.Element {
   const classes = styles();
   const cols = isAnIntGreaterThan1(columns) ? columns : 1;
@@ -66,12 +66,5 @@ const propsCallback: PropsCallback = (inputProps: Props, { memberIndex }) => ({
 });
 
 ProblemList.propsCallback = propsCallback;
-
-ProblemList.defaultProps = {
-  className: null,
-  columnGap: 2,
-  style: null,
-  label: null,
-};
 
 export default ProblemList;

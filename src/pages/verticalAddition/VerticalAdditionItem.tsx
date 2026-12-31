@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import Addition from '../../lib/math/Addition.js';
 import VerticalOperationItem from '../../components/math/VerticalOperationItem.js';
 

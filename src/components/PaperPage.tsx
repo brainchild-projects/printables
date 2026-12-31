@@ -1,4 +1,4 @@
-import { CSSProperties, ReactNode, ReactElement, cloneElement, isValidElement } from 'react';
+import { CSSProperties, ReactNode, ReactElement, cloneElement, isValidElement, JSX } from 'react';
 import classNames from 'classnames';
 import { usePaperOptions } from './PaperOptionsProvider.js';
 import styleIt from './styleIt.js';
@@ -67,7 +67,7 @@ export type NodeWithClassName = ReactElement<{ className: string }>;
 
 function isNodeWithClassName(node: unknown): node is NodeWithClassName {
   if (isValidElement(node)) {
-    return 'className' in (node as ReactElement).props;
+    return 'className' in ((node as ReactElement).props as object);
   }
 
   return false;
@@ -97,7 +97,7 @@ function addClassesToChildren(children: ReactNode): ReactNode {
 }
 
 function PaperPage({
-  children, noFlexWrap, pageId, ready = true, label = undefined, unlimitedHeight = false,
+  children, noFlexWrap = false, pageId, ready = true, label, unlimitedHeight = false,
 }: PaperPageProps): JSX.Element {
   const { options } = usePaperOptions();
   const { margin, orientation, scale, paperSize } = options;
@@ -149,13 +149,5 @@ function PaperPage({
     </Paper>
   );
 }
-
-PaperPage.defaultProps = {
-  noFlexWrap: false,
-  pageId: undefined,
-  ready: true,
-  label: undefined,
-  unlimitedHeight: false,
-};
 
 export default PaperPage;

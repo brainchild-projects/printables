@@ -1,6 +1,6 @@
 import Collapse from '../uiElements/Collapse.js';
 import Alert from '../uiElements/Alert.js';
-import { FormEvent, ReactNode } from 'react';
+import { FormEvent, ReactNode, JSX } from 'react';
 import styleIt from '../styleIt.js';
 
 const styles = styleIt(() => ({
@@ -41,9 +41,5 @@ function FormContainer({ children, onSubmit, error }: FormContainerProps): JSX.E
     </div>
   );
 }
-
-FormContainer.defaultProps = {
-  error: undefined,
-};
 
 export default FormContainer;

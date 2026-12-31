@@ -1,9 +1,7 @@
 import classNames from 'classnames';
-import {
-  ChangeEventHandler,
+import { ChangeEventHandler,
   FocusEventHandler,
-  InputHTMLAttributes,
-} from 'react';
+  InputHTMLAttributes, JSX, } from 'react';
 import styleIt from '../styleIt.js';
 import theme from './theme.js';
 

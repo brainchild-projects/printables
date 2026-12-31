@@ -1,6 +1,4 @@
-import {
-  ReactNode, FormEvent, useState,
-} from 'react';
+import { ReactNode, FormEvent, useState, JSX, } from 'react';
 import html2pdf from 'html2pdf.js';
 import { CircleQuestionMark } from 'lucide-react';
 import IconButton from '../uiElements/IconButton.js';
@@ -160,10 +158,5 @@ function CustomizeForm({
     </FormContainer>
   );
 }
-
-CustomizeForm.defaultProps = {
-  error: null,
-  onBeforePrint: () => true,
-};
 
 export default CustomizeForm;

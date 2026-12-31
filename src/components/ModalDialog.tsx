@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, JSX } from 'react';
 import Button from './uiElements/Button.js';
 import Modal from './uiElements/Modal.js';
 import DialogTitle from './uiElements/DialogTitle.js';
@@ -13,7 +13,6 @@ interface ModalDialogProps {
   onClose: VoidFunction;
   onSubmit?: VoidFunction | undefined;
 }
-
 
 function ModalDialog({
   title, children, open, onClose, closeButtonText = 'Done', onSubmit,
@@ -44,10 +43,5 @@ function ModalDialog({
     </Modal >
   );
 }
-
-ModalDialog.defaultProps = {
-  closeButtonText: 'Done',
-  onSubmit: undefined,
-};
 
 export default ModalDialog;

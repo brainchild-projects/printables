@@ -1,4 +1,4 @@
-import { ChangeEvent } from 'react';
+import { ChangeEvent, JSX } from 'react';
 import generateId from '../../lib/generateId.js';
 import titleize from '../../lib/titlelize.js';
 import FormControlLabel from '../uiElements/FormControlLabel.js';
@@ -36,10 +36,5 @@ function SwitchField({
     />
   );
 }
-
-SwitchField.defaultProps = {
-  id: null,
-  label: null,
-};
 
 export default SwitchField;

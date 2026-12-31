@@ -1,4 +1,4 @@
-import { ChangeEventHandler, ReactNode } from 'react';
+import { ChangeEventHandler, ReactNode, JSX } from 'react';
 import classNames from 'classnames';
 import { ChevronDown } from 'lucide-react';
 import styleIt from '../styleIt.js';

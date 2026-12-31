@@ -1,6 +1,4 @@
-import {
-  createContext, ReactNode, useContext, useMemo, useState,
-} from 'react';
+import { createContext, ReactNode, use, useMemo, useState, JSX, } from 'react';
 import LocalStore from '../lib/LocalStore.js';
 import PaperSize, { Orientation, PaperSizeJSON } from '../lib/PaperSize.js';
 import { US_LETTER } from '../lib/paperSizes.js';
@@ -52,7 +50,7 @@ const PaperOptionsContext = createContext<PaperOptionsData>({
 });
 
 export function usePaperOptions(): PaperOptionsData {
-  return useContext<PaperOptionsData>(PaperOptionsContext);
+  return use<PaperOptionsData>(PaperOptionsContext);
 }
 
 function PaperOptionsProvider({
@@ -105,18 +103,12 @@ function PaperOptionsProvider({
   }, [paperOptions, optionsStore]);
 
   return (
-    <PaperOptionsContext.Provider
+    <PaperOptionsContext
       value={paperOptionsValue}
     >
       {children}
-    </PaperOptionsContext.Provider>
+    </PaperOptionsContext>
   );
 }
-
-PaperOptionsProvider.defaultProps = {
-  margin: '10mm',
-  orientation: 'portrait',
-  scale: 1,
-};
 
 export default PaperOptionsProvider;

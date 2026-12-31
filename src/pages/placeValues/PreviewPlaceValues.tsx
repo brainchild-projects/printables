@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, JSX } from 'react';
 import classNames from 'classnames';
 import MultiPaperPage from '../../components/MultiPaperPage.js';
 import ProblemList from '../../components/ProblemList.js';

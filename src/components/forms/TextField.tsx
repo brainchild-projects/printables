@@ -1,4 +1,4 @@
-import { ChangeEvent } from 'react';
+import { ChangeEvent, JSX } from 'react';
 import generateId from '../../lib/generateId.js';
 import titleize from '../../lib/titlelize.js';
 import LocalTextField from '../uiElements/TextField.js';
@@ -36,11 +36,5 @@ function TextField({
     </FieldSet>
   );
 }
-
-TextField.defaultProps = {
-  id: null,
-  label: null,
-  spaced: false,
-};
 
 export default TextField;

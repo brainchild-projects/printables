@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ReactNode, useEffect } from 'react';
+import { ReactNode, useEffect, JSX } from 'react';
 import { createPortal } from 'react-dom';
 import styleIt from '../styleIt.js';
 import theme from './theme.js';

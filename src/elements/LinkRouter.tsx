@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, JSX } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import Link from '../components/uiElements/Link.js';
 

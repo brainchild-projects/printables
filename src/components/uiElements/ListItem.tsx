@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ComponentPropsWithRef } from 'react';
+import { ComponentPropsWithRef, JSX } from 'react';
 import styleIt from '../styleIt.js';
 import AnyTag from './AnyTag.js';
 
@@ -43,7 +43,7 @@ type ListItemProps<Tag extends AnyTag> = {
 } & ComponentPropsWithRef<Tag>;
 
 function ListItem<Tag extends AnyTag>(
-  { component: Component = DEFAULT_TAG, button, className, ...other }: ListItemProps<Tag>,
+  { component: Component = DEFAULT_TAG, button = false, className, ...other }: ListItemProps<Tag>,
 ): JSX.Element {
   const classes = styles();
   return (
@@ -53,10 +53,5 @@ function ListItem<Tag extends AnyTag>(
     />
   );
 }
-
-ListItem.defaultProps = {
-  className: undefined,
-  button: false,
-};
 
 export default ListItem;

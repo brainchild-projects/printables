@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 interface ClockFaceProps {
   hour: number;
   minute: number;
@@ -278,10 +279,5 @@ function ClockFace({
     </div>
   );
 }
-
-ClockFace.defaultProps = {
-  width: DEFAULT_WIDTH,
-  seconds: false,
-};
 
 export default ClockFace;

@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import classNames from 'classnames';
 import ProblemListItem from '../../components/ProblemListItem.js';
 import Addition from '../../lib/math/Addition.js';
@@ -75,7 +76,7 @@ export interface AdditionSubtractionItemProps {
 }
 
 function getAdditionSide({
-  addition, showAnswer, subtrahend, blanksOnAddition, blank,
+  addition, showAnswer = false, subtrahend, blanksOnAddition, blank = 'sum',
 }: AdditionSubtractionItemProps) {
   return (
     <span data-subtrahend={subtrahend}>
@@ -107,7 +108,7 @@ function getSubtractionSide({
 }
 function AdditionSubtractionItem(props: AdditionSubtractionItemProps): JSX.Element {
   const classes = styles();
-  const { fontSize = 20, subtractionFirst, showAnswer, className } = props;
+  const { fontSize = 20, subtractionFirst, showAnswer = false, className = '' } = props;
   const label = `Addition Problem${showAnswer ? ' Answer' : ''}`;
   const additionSide = getAdditionSide(props);
   const subtractionSide = getSubtractionSide(props);
@@ -129,12 +130,5 @@ function AdditionSubtractionItem(props: AdditionSubtractionItemProps): JSX.Eleme
     </ProblemListItem>
   );
 }
-
-AdditionSubtractionItem.defaultProps = {
-  showAnswer: false,
-  blank: 'sum',
-  fontSize: 20,
-  className: '',
-};
 
 export default AdditionSubtractionItem;

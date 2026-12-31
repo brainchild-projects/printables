@@ -1,4 +1,4 @@
-import { ComponentPropsWithRef } from 'react';
+import { ComponentPropsWithRef, JSX } from 'react';
 import AnyTag from './AnyTag.js';
 
 type BoxProps<Tag extends AnyTag> = {
@@ -10,9 +10,5 @@ function Box<Tag extends AnyTag = 'div'>(
 ): JSX.Element {
   return <Component {...other} />;
 }
-
-Box.defaultProps = {
-  component: 'div',
-};
 
 export default Box;

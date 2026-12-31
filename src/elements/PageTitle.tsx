@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ReactNode } from 'react';
+import { ReactNode, JSX } from 'react';
 import styleIt from '../components/styleIt.js';
 import Typography from '../components/uiElements/Typography.js';
 
@@ -29,11 +29,5 @@ function PageTitle({
     </Typography>
   );
 }
-
-PageTitle.defaultProps = {
-  variant: 'h6',
-  className: undefined,
-  leftAlign: false,
-};
 
 export default PageTitle;

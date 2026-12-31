@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import classNames from 'classnames';
 import styleIt from '../../components/styleIt.js';
 
@@ -51,9 +52,5 @@ function NumberGrid({ skipCount = undefined, showAnswer = false }: NumberGridPro
     </table>
   );
 }
-
-NumberGrid.defaultProps = {
-  skipCount: undefined,
-};
 
 export default NumberGrid;

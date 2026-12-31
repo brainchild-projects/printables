@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import classNames from 'classnames';
 import AdditionSentenceBasic, { AdditionBlankPosition } from '../../components/math/AdditionSentenceBasic.js';
 import ProblemListItem from '../../components/ProblemListItem.js';
@@ -69,12 +70,5 @@ function AdditionSentence({
     </ProblemListItem>
   );
 }
-
-AdditionSentence.defaultProps = {
-  showAnswer: false,
-  blank: 'sum',
-  fontSize: 20,
-  className: '',
-};
 
 export default AdditionSentence;

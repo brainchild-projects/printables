@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ChangeEventHandler } from 'react';
+import { ChangeEventHandler, JSX } from 'react';
 import styleIt from '../styleIt.js';
 import theme from './theme.js';
 

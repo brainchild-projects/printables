@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ComponentPropsWithRef, ReactNode } from 'react';
+import { ComponentPropsWithRef, ReactNode, JSX } from 'react';
 import styleIt from '../styleIt.js';
 import AnyTag from './AnyTag.js';
 
@@ -238,18 +238,5 @@ function Button<Tag extends AnyTag = typeof DEFAULT_TAG>({
     </Component>
   );
 }
-
-Button.defaultProps = {
-  component: DEFAULT_TAG,
-  className: undefined,
-  variant: 'text',
-  color: 'primary',
-  size: 'medium',
-  startIcon: undefined,
-  endIcon: undefined,
-  disabled: undefined,
-  type: undefined,
-  children: undefined,
-};
 
 export default Button;

@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import { Pencil, Trash2 } from 'lucide-react';
 import PaperSize from '../../lib/PaperSize.js';
 import IconButton from '../../components/uiElements/IconButton.js';

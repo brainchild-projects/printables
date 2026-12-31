@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import CalendarData from './CalendarData.js';
 import CustomizeForm from '../../components/forms/CustomizeForm.js';
 import SelectField from '../../components/forms/SelectField.js';

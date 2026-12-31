@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ComponentPropsWithRef } from 'react';
+import { ComponentPropsWithRef, JSX } from 'react';
 import styleIt, { StyleRecords } from '../styleIt.js';
 import AnyTag from './AnyTag.js';
 import objectFromObject from '../../lib/objectFromObject.js';
@@ -174,9 +174,9 @@ type TypographyProps<Tag extends AnyTag> = {
 function Typography<Tag extends AnyTag>({
   component,
   className,
-  variant,
-  align,
-  color,
+  variant = 'body1',
+  align = 'inherit',
+  color = 'initial',
   gutterBottom,
   paragraph,
   ...other
@@ -200,16 +200,6 @@ function Typography<Tag extends AnyTag>({
     />
   );
 }
-
-Typography.defaultProps = {
-  component: undefined,
-  className: undefined,
-  variant: 'body1',
-  align: 'inherit',
-  color: 'initial',
-  gutterBottom: false,
-  paragraph: false,
-};
 
 export default Typography;
 

@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ComponentPropsWithRef, ReactNode } from 'react';
+import { ComponentPropsWithRef, ReactNode, JSX } from 'react';
 import styleIt from '../styleIt.js';
 import AnyTag from './AnyTag.js';
 import Typography from './Typography.js';
@@ -47,13 +47,6 @@ function LitItemText<Tag extends AnyTag>({
     </Component>
   );
 }
-
-LitItemText.defaultProps = {
-  className: undefined,
-  primary: undefined,
-  secondary: undefined,
-  children: undefined,
-};
 
 export default LitItemText;
 

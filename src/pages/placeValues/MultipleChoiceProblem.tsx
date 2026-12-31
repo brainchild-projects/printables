@@ -96,8 +96,4 @@ function MultipleChoiceProblem({
   );
 }
 
-MultipleChoiceProblem.defaultProps = {
-  noNumberFormat: false,
-};
-
 export default MultipleChoiceProblem;

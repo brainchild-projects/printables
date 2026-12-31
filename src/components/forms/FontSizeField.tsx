@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import HtmlFieldChangeEvent from '../../lib/HtmlFieldChangeEvent.js';
 import SelectField from './SelectField.js';
 
@@ -33,10 +34,5 @@ function FontSizeField({
     </SelectField>
   );
 }
-
-FontSizeField.defaultProps = {
-  id: 'select-font-size',
-  name: 'fontSize',
-};
 
 export default FontSizeField;

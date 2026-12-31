@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import CustomizeForm from '../../components/forms/CustomizeForm.js';
 import Divider from '../../components/uiElements/Divider.js';
 import TellingTimeData, { ProblemType, problemTypeOptions } from './TellingTimeData.js';

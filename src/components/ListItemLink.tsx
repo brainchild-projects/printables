@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, JSX } from 'react';
 import { Link, To } from 'react-router-dom';
 import styleIt from './styleIt.js';
 
@@ -28,10 +28,5 @@ function ListItemLink({ to, children, className }: ListItemLinkProps): JSX.Eleme
     </li>
   );
 }
-
-ListItemLink.defaultProps = {
-  children: undefined,
-  className: undefined,
-};
 
 export default ListItemLink;

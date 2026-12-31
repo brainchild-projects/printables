@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useState, JSX } from 'react';
 import { Plus } from 'lucide-react';
 import Button from '../../components/uiElements/Button.js';
 import SettingsData from './SettingsData.js';

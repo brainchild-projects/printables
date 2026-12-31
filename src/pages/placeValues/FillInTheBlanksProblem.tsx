@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import PlaceValuesData from './PlaceValuesData.js';
 import PlaceValuesProblem from './PlaceValuesProblem.js';
 import Blank, { BlankProps } from '../../components/Blank.js';
@@ -27,11 +28,6 @@ function BlankAndPlace({
     </>
   );
 }
-
-BlankAndPlace.defaultProps = {
-  and: false,
-  comma: false,
-};
 
 interface FillInTheBlanksProblemProps {
   magnitude: PlaceValuesData['magnitude'];

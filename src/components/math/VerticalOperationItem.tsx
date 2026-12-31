@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import classNames from 'classnames';
 import ProblemListItem from '../ProblemListItem.js';
 import styleIt from '../styleIt.js';

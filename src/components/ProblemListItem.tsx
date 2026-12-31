@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ReactNode } from 'react';
+import { ReactNode, JSX } from 'react';
 import styleIt from './styleIt.js';
 
 interface ProblemListItemProps {
@@ -41,11 +41,5 @@ function ProblemListItem({
     </li>
   );
 }
-
-ProblemListItem.defaultProps = {
-  fontSize: defaultFontSize,
-  className: null,
-  label: defaultLabel,
-};
 
 export default ProblemListItem;

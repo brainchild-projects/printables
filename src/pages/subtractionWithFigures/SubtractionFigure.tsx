@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import classNames from 'classnames';
 import styleIt from '../../components/styleIt.js';
 import Subtraction from '../../lib/math/Subtraction.js';

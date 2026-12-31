@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { Fragment, ChangeEvent, MouseEvent, useRef } from 'react';
+import { Fragment, ChangeEvent, MouseEvent, useRef, JSX } from 'react';
 import styleIt from '../styleIt.js';
 import theme from './theme.js';
 

@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import FooterProps from './FooterProps.js';
 import FooterScore from './FooterScore.js';
 import FooterScoreAndTime from './FooterScoreAndTime.js';

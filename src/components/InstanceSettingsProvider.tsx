@@ -1,6 +1,4 @@
-import {
-  createContext, ReactNode, useContext, useMemo, useState,
-} from 'react';
+import { createContext, ReactNode, use, useMemo, useState, JSX, } from 'react';
 import LocalStore from '../lib/LocalStore.js';
 
 /// These are options for this specific printable app instance
@@ -28,7 +26,7 @@ const InstanceOptionsContext = createContext<InstanceOptionsData>({
 });
 
 export function useInstanceOptions(): InstanceOptionsData {
-  return useContext<InstanceOptionsData>(InstanceOptionsContext);
+  return use<InstanceOptionsData>(InstanceOptionsContext);
 }
 
 interface InstanceProps {
@@ -64,16 +62,12 @@ function InstanceOptionsProvider({
   }, [instanceOptions]);
 
   return (
-    <InstanceOptionsContext.Provider
+    <InstanceOptionsContext
       value={instanceOptionsValue}
     >
       {children}
-    </InstanceOptionsContext.Provider>
+    </InstanceOptionsContext>
   );
 }
-
-InstanceOptionsProvider.defaultProps = {
-  hasAlreadyPrinted: false,
-};
 
 export default InstanceOptionsProvider;

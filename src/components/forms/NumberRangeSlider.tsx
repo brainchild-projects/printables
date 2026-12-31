@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, JSX } from 'react';
 import Range from '../../lib/Range.js';
 import styleIt from '../styleIt.js';
 import SmallNumberField from './SmallNumberField.js';
@@ -122,7 +122,7 @@ function getMarksAndMax(magnitude: number | undefined) {
 
 function NumberRangeSlider(options: NumberRangeSliderProps): JSX.Element {
   const classes = useStyles();
-  const { from, to, label, onChange, id, magnitude } = options;
+  const { from, to, label, onChange, id, magnitude = 2 } = options;
   const labelId = `${id}-label`;
   const ref = useRef<HTMLDivElement | null>(null);
   const changeHandler: ChangeHandler = (value) => {
@@ -220,9 +220,5 @@ function NumberRangeSlider(options: NumberRangeSliderProps): JSX.Element {
     </div>
   );
 }
-
-NumberRangeSlider.defaultProps = {
-  magnitude: 2,
-};
 
 export default NumberRangeSlider;

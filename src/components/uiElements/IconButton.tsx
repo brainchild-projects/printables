@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ComponentPropsWithRef } from 'react';
+import { ComponentPropsWithRef, JSX } from 'react';
 import styleIt from '../styleIt.js';
 import AnyTag from './AnyTag.js';
 import theme from './theme.js';
@@ -133,15 +133,5 @@ function IconButton<Tag extends AnyTag = typeof DEFAULT_TAG>({
     />
   );
 }
-
-IconButton.defaultProps = {
-  component: DEFAULT_TAG,
-  className: undefined,
-  color: 'default',
-  size: 'medium',
-  edge: false,
-  disabled: undefined,
-  type: undefined,
-};
 
 export default IconButton;

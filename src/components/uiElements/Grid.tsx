@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { ComponentPropsWithRef } from 'react';
+import { ComponentPropsWithRef, JSX } from 'react';
 import styleIt from '../styleIt.js';
 import AnyTag from './AnyTag.js';
 import objectFromNumber from '../../lib/objectFromNumber.js';
@@ -171,22 +171,6 @@ function Grid<Tag extends AnyTag>({
     />
   );
 }
-
-Grid.defaultProps = {
-  className: undefined,
-  component: 'div',
-  container: false,
-  item: false,
-  spacing: 0,
-  xs: false,
-  sm: false,
-  md: false,
-  lg: false,
-  xl: false,
-  justifyContent: undefined,
-  alignContent: undefined,
-  alignItems: undefined,
-};
 
 export default Grid;
 
