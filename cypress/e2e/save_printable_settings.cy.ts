@@ -1,5 +1,5 @@
 it('can save changes in settings', () => {
-  cy.clock(Date.parse('July 8, 2021'));
+  cy.clock(Date.parse('July 8, 2021'), ['Date']);
   cy.visitAdditionFillTheBlanks();
   cy.findByLabelText(/number of problems/i).clearType('40');
   cy.setNumberRange(/number range/i, 1, 5);

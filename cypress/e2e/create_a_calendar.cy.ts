@@ -1,6 +1,6 @@
 
 it('can create a calendar', () => {
-  cy.clock(Date.parse('July 8, 2021'));
+  cy.clock(Date.parse('July 8, 2021'), ['Date']);
   cy.visitCalendar();
 
   cy.findByLabelText(/month/i).select('August');
