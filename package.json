@@ -30,7 +30,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-modal": "^3.16.1",
-    "react-router-dom": "^6.4.1",
+    "react-router-dom": "^7.18.8",
     "standard-version": "^9.5.0",
     "typescript": "^6.0.3"
   },
@@ -50,7 +50,7 @@
     "globals": "^17.15.1",
     "happy-dom": "^21.0.4",
     "inquirer": "^13.4.3",
-    "istanbul-merge": "^1.1.1",
+    "istanbul-merge": "^2.0.0",
     "quote-it": "^1.0.1",
     "tsx": "^4.22.3",
     "vite": "^8.1.0",
@@ -115,5 +115,16 @@
       "**/*.stories.{js,jsx,ts,tsx}",
       "src/reportWebVitals.ts"
     ]
+  },
+  "overrides": {
+    "brace-expansion@<=1.1.20": "^1.1.22",
+    "nyc": {
+      "glob": "^15.0.20"
+    },
+    "test-exclude": {
+      "glob": "^15.0.20"
+    },
+    "minimatch@>=7 <=11.0.24": "^11.0.31",
+    "rimraf@>=6 <=6.1.4": "^6.1.7"
   }
 }
