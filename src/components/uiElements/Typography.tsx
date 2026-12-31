@@ -154,13 +154,6 @@ const variantsToTag: Record<Variant, AnyTag> = {
   inherit: 'span',
 };
 
-const componentFromVariant = (variant: Variant | undefined): AnyTag | undefined => {
-  if (variant === undefined) {
-    return undefined;
-  }
-  return variantsToTag[variant];
-};
-
 type TypographyProps<Tag extends AnyTag> = {
   component?: Tag | undefined;
   className?: string | undefined;
@@ -182,7 +175,7 @@ function Typography<Tag extends AnyTag>({
   ...other
 }: TypographyProps<Tag>): JSX.Element {
   const classes = styles();
-  const Component = (component as Tag | undefined) || componentFromVariant(variant as Variant) || 'span';
+  const Component = (component as Tag | undefined) || variantsToTag[variant as Variant] || 'span';
   return (
     <Component
       className={classNames(
