@@ -12,12 +12,11 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
-    "@types/jest": "^29.1.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@typescript-eslint/eslint-plugin": "^8.63.0",
     "@vitest/eslint-plugin": "^1.6.29",
-    "better-react-mathjax": "^2.0.2",
+    "better-react-mathjax": "^3.0.3",
     "classnames": "^2.5.1",
     "crypto-js": "^4.1.1",
     "eslint": "^10.7.0",
@@ -25,7 +24,7 @@
     "eslint-plugin-sonarjs": "^4.1.0",
     "eslint-plugin-testing-library": "^7.16.3",
     "html2pdf.js": "^0.14.0",
-    "husky": "^8.0.1",
+    "husky": "^9.1.7",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -43,13 +42,13 @@
     "@types/react-modal": "^3.16.0",
     "@vitejs/plugin-react": "^6.0.3",
     "@vitest/coverage-v8": "^5.1.2",
-    "chalk": "^5.3.0",
-    "cypress": "^15.10.0",
+    "chalk": "^6.0.1",
+    "cypress": "^16.7.0",
     "cypress-hmr-restarter": "^2.0.4",
     "eslint-plugin-cypress": "^7.3.0",
     "globals": "^17.15.1",
     "happy-dom": "^21.0.4",
-    "inquirer": "^13.4.3",
+    "inquirer": "^16.0.3",
     "istanbul-merge": "^2.0.0",
     "quote-it": "^1.0.1",
     "tsx": "^4.22.3",
@@ -84,11 +83,6 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "husky": {
-    "hooks": {
-      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
-    }
   },
   "commitlint": {
     "extends": [
