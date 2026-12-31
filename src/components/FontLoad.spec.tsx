@@ -1,3 +1,4 @@
+// @vitest-environment-options { "settings": { "handleDisabledFileLoadingAsSuccess": true } }
 import { render } from '@testing-library/react';
 import FontLoad from './FontLoad.js';
 
